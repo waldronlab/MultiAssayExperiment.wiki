@@ -1,4 +1,4 @@
-We don't currently (21 July 2013) have a clear definition of an Experiment Hub,
+We don't currently (21 July 2013) have a clear definition of a multiAssay,
 but we aim to have some dialogue and shared development on structures and tools that
 will simplify analysis of multiple assays collected on all or many members of a group of patients
 or samples.
