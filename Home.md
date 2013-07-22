@@ -1,1 +1,1 @@
-Welcome to the biocExperimentHub wiki!
+Welcome to the biocMultiAssay wiki!
