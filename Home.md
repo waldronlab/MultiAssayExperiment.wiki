@@ -1,5 +1,7 @@
 Welcome to the biocMultiAssay wiki!
 
+http://cran.r-project.org/web/packages/cgdsr/vignettes/cgdsr.pdf looks relevant in various respects
+
 Some brainstorming on design objectives for the MultiAssay object:
 
 # Objectives
