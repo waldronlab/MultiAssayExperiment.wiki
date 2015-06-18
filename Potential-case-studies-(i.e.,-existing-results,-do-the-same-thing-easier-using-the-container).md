@@ -47,10 +47,10 @@ Given tables of feature annotation, whereby the features (rows) matches those in
 
 
 <a href="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg">
-<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg" align="left" height="300" width="300" <figcaption>Fig1. - MOGGA Algorithm</figcaption> 
+<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg" align="left" height="400" width="400" <figcaption>Fig1. - MOGGA Algorithm</figcaption> 
 >  </a>
 
 <a href="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg">
-<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg" align="left" height="300" width="300" <figcaption>Fig2. -MOGSA outperforms other ssGSA methods when tested on simulated data</figcaption>
+<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg" align="left" height="400" width="400" <figcaption>Fig2. -MOGSA outperforms other ssGSA methods when tested on simulated data</figcaption>
 >
 </a>
