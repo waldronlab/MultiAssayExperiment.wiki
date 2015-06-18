@@ -46,23 +46,18 @@ Given multiple 'omics datasets with matched cases and diverse features. The feat
 Given tables of feature annotation, whereby the features (rows) matches those in the data tables and the columns are gene sets. These tables can be binary or weight matrices which reflect the presence/absence of a feature (gene) in a gene set/pathway. We can project the annotation on the same principal component space by simple matrix multiplication.  We now have a matrix of genesets x PCs. We can extract a matrix of genesets x samples by crossing this matrix with the samples x PCs matrix.  
 
 
-***
-
-<a href="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg">
-<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg" align="left" height="400" width="400" <figcaption>Fig1. - MOGGA Algorithm</figcaption> 
->  </a>
+Fig1. - MOGGA Algorithm
+[MOGSA Algorithm](http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg)
 
 
-
-
-***
 When we tested using simulated data. MOGSA outperforms other ssGSA methods (native matrix multiplication, GSVA and ssGSEA) when tested on simulated data.
-<a href="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg">
-<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg" align="left" height="400" width="400" <figcaption>Fig2. -MOGSA performance </figcaption>
->
-</a>
 
-***
+
+Fig2. MOGSA performance
+[MOGSA performance](http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg)
+
+
+
 
 
 
