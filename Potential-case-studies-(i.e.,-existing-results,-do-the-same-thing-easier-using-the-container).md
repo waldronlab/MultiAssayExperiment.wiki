@@ -45,5 +45,5 @@ Given multiple 'omics datasets with matched cases and diverse features. The feat
 
 Given tables of feature annotation, whereby the features (rows) matches those in the data tables and the columns are gene sets. These tables can be binary or weight matrices which reflect the presence/absence of a feature (gene) in a gene set/pathway. We can project the annotation on the same principal component space by simple matrix multiplication.  We now have a matrix of genesets x PCs. We can extract a matrix of genesets x samples by crossing this matrix with the samples x PCs matrix.  
 
-![MOGSA algorithm](http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg)
-![MOGSA outperforms other ssGSA methods](http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg)
+![MOGSA algorithm](http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg|thumb|100px|MOGSA Algorithm)
+![MOGSA outperforms other ssGSA methods](http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg)
