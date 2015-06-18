@@ -34,3 +34,16 @@ Displaying whole-gene expression and copy number, with one-exon mutation, in a b
 
 Both of which are part of the larger CTD2 network:
 * https://ctd2.nci.nih.gov/dataPortal/CTD2_DataPortal.html
+
+# MOGSA
+(Aedin Culhane)
+http://bioconductor.org/packages/release/bioc/html/mogsa.html
+
+MOGSA extends [Culhane et al., 2003](http://www.ncbi.nlm.nih.gov/pubmed/?term=14633289) and [Meng 2012 ](http://www.ncbi.nlm.nih.gov/pubmed/24884486) to provide an new approach for single sample gene set enrichment analysis of multiple datasets. 
+
+Given multiple 'omics datasets with matched cases and diverse features. The features in each dataset can be different, and non-overlapping.  The datasets are projected into the same principal component (PC) space using multiple factor analysis or multiple coinertia analysis.  Thus all of the features are now transformed onto the same scale and can be concatenated into a giant table of mixed features, that can be ranked by their contribution to each principal axes. 
+
+Given tables of feature annotation, whereby the features (rows) matches those in the data tables and the columns are gene sets. These tables can be binary or weight matrices which reflect the presence/absence of a feature (gene) in a pathway. We can project the annotation on the same principal component space by simple matrix multiplication.  We now have a matrix of genesets x PCs, and get extract a matrix of genesets x samples by crossing this matrix with the samples x PCs matrix.  
+
+![MOGSA algorithm](https://www.dropbox.com/s/o80k1sxy9xe7cbm/Slide1.jpg?dl=0)
+![MOGSA outperforms other ssGSA methods](https://www.dropbox.com/s/5jnrrbhk0mroeez/Slide2.jpg?dl=0)
