@@ -51,6 +51,6 @@ Given tables of feature annotation, whereby the features (rows) matches those in
 >  </a>
 
 <a href="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg">
-<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg" align="right" height="200" width="200" <figcaption>Fig2. -MOGSA outperforms other ssGSA methods when tested on simulated data</figcaption>
+<img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg" align="left" height="300" width="300" <figcaption>Fig2. -MOGSA outperforms other ssGSA methods when tested on simulated data</figcaption>
 >
 </a>
