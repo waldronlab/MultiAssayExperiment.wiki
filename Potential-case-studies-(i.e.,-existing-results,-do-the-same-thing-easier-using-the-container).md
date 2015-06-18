@@ -50,10 +50,14 @@ Given tables of feature annotation, whereby the features (rows) matches those in
 <img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide1.jpg" align="left" height="400" width="400" <figcaption>Fig1. - MOGGA Algorithm</figcaption> 
 >  </a>
 
+
+***
 When we tested using simulated data. MOGSA outperforms other ssGSA methods (native matrix multiplication, GSVA and ssGSEA) when tested on simulated data.
 <a href="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg">
 <img src="http://bcb.dfci.harvard.edu/~aedin/Images/MOGSA/Figures/Slide2.jpg" align="left" height="400" width="400" <figcaption>Fig2. -MOGSA performance </figcaption>
 >
 </a>
+
+***
 
 For more info, see our Bioconductor Package [MOGSA](http://bioconductor.org/packages/release/bioc/html/mogsa.html)
