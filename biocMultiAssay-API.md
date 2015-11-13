@@ -1,6 +1,5 @@
 # Overview
 
-### Overview
 The most important class exported by this package is the `MultiAssayExperiment` for coordinated representation of multiple experiments on partially overlapping samples, with associated metadata at the level of entire study and the level of "biological unit".  The biological unit may be a patient, plant, yeast strain, etc.  This package is designed around the following hierarchy of information:
 
 **study** (highest level).  The study can encompass several different types of experiments performed on one set of biological units, for example cancer patients.  A `MultiAssayExperiment` represents a whole study, containing:
@@ -15,12 +14,36 @@ Experiments may be *ID-based*, where measurements are indexed identifiers of gen
 
 **samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements are indexed either by identifiers (IDs) or ranges, and these IDs or ranges are referred to here as *features*.
 
-# Exported classes
+# `MultiAssayExperiment` class
+## Overview
 
-## MultiAssayExperiment
+## Structure
+(discuss validity for each slot)
 
-### Structure
+## Validity
+(overall validity requirements)
 
-## elist
+# `elist` class
 
-### Structure
+## Overview
+
+The `elist` class is used to store results from a set of experiments, as a `SimpleList`. The list has one element per experiment performed.  
+
+## Structure
+
+`elist` inherits from `SimpleList` with no additions.  It differs only in validity checks and its special show method. 
+
+## Validity
+
+A valid `elist`:
+
+1. enumerate validity checks
+
+Data classes tested to work as elements of `elist` are:
+
+1. `matrix`
+2. `ExpressionSet`
+3. `RangedSummarizedExperiment`
+4. `GRangesList`
+
+Any data class that provides methods for `features()`, `samples()`, and `"["` that return vectors can be used as an element of `elist`.
