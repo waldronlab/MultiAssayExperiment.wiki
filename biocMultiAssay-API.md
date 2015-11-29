@@ -18,6 +18,13 @@ Experiments may be *ID-based*, where measurements are indexed identifiers of gen
 ## Overview
 
 ## Structure
+* __elist__ - slot of class `elist` containing data for each experiment/assay
+    * contains "SimpleList" class from __S4Vectors__
+    * validity checks include executable method functions such as `[` (bracket), `samples`, and `features`.
+        * both `length` and sample names in the sampleMap must match those in the elist
+* __masterPheno__ - slot of class `data.frame` describing the clinical data available across all experiments
+* __sampleMap__ - slot of class `data.frame` of translatable identifiers of samples and participants
+* __metadata__ - slot of any class providing additional information about the `MultiAssayExperiment` object
 (discuss validity for each slot)
 
 ## Validity
