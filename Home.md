@@ -1,6 +1,6 @@
 Welcome to the biocMultiAssay wiki!
 
-To access our API, please go to [biocMultiAssay API](biocMultiAssay-API.md)
+To access our API, please go to [biocMultiAssay API](/biocMultiAssay API/)
 
 http://cran.r-project.org/web/packages/cgdsr/vignettes/cgdsr.pdf looks relevant in various respects
 
