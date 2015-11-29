@@ -1,12 +1,12 @@
 Welcome to the biocMultiAssay wiki!
 
-To access our API, please go to [biocMultiAssay API](/biocMultiAssay API/)
+To access our API, please go to [biocMultiAssay API](https://github.com/vjcitn/biocMultiAssay/wiki/biocMultiAssay-API)
 
 http://cran.r-project.org/web/packages/cgdsr/vignettes/cgdsr.pdf looks relevant in various respects
 
 Some brainstorming on design objectives for the MultiAssay object:
 
-# Objectives
+# Project Objectives
 
 1. Store multiple assays associated with overlapping sets of specimens, along with metadata, in a single object 
 2. Allow operations that are familiar to users of the ExpressionSet, e.g. exprs(), obj[, subset].  These should work even if some samples are missing from some assays.
