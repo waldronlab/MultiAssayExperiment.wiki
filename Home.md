@@ -1,5 +1,7 @@
 Welcome to the biocMultiAssay wiki!
 
+To access our API, please go to [biocMultiAssay API](biocMultiAssay-API.md)
+
 http://cran.r-project.org/web/packages/cgdsr/vignettes/cgdsr.pdf looks relevant in various respects
 
 Some brainstorming on design objectives for the MultiAssay object:
