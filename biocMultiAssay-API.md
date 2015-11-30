@@ -25,6 +25,7 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 * __masterPheno__ - slot of class `data.frame` describing the clinical data available across all experiments
 * __sampleMap__ - slot of class `data.frame` of translatable identifiers of samples and participants
 * __metadata__ - slot of any class providing additional information about the `MultiAssayExperiment` object
+* __drop__ - slot of class `list` to keep a log of all residuals from subset operations
 
 ## Validity
 * __elist__
