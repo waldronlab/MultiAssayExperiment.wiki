@@ -65,3 +65,12 @@ Data classes tested to work as elements of `elist` are:
 4. `GRangesList`
 
 Any data class that provides methods for `features()`, `samples()`, and `[` that return vectors can be used as an element of `elist`.
+
+# Experimental approach to model specification
+
+Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae
+can refer to the element names to select assays.  The `allLM.pw` function operates on four basic
+inputs: a formula, a MultiAssayExperiment instance, and two optional transformation functions.
+`mylms = allLM.pw(a~b, mae)` will compute all pairwise regressions of features in element `a` of `mae`
+on features in element `b` of `mae`.  The result is a list with two components: the list of all `lm()`
+fits, and a list of t-statistics for slopes.
