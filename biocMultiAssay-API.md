@@ -66,7 +66,7 @@ Data classes tested to work as elements of `elist` are:
 
 Any data class that provides methods for `features()`, `samples()`, and `[` that return vectors can be used as an element of `elist`.
 
-# Experimental approach to model specification
+# Experimental approach to model and plot specifications
 
 Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae
 can refer to the element names to select assays.  The `allLM.pw` function operates on four basic
@@ -74,3 +74,6 @@ inputs: a formula, a MultiAssayExperiment instance, and two optional transformat
 `mylms = allLM.pw(a~b, mae)` will compute all pairwise regressions of features in element `a` of `mae`
 on features in element `b` of `mae`.  The result is a list with two components: the list of all `lm()`
 fits, and a list of t-statistics for slopes.
+
+`pwplot(a~b, f1~f2, mae)` will obtain feature `f1` from element `a` of `mae` and `f2` from element `b` of `mae`
+and form the scatterplot of feature values across all samples common to the two assays.
