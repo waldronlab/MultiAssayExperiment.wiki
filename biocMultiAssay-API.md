@@ -74,7 +74,7 @@ Data classes tested to work as elements of `elist` are:
 1. `matrix`
 2. `ExpressionSet`
 3. `RangedSummarizedExperiment`
-4. `GRangesList`
+4. `RaggedRangedAssay`
 5. `RangedVcfStack`
 
 Any data class that provides methods for `features()`, `samples()`, and `[` that return vectors can be used as an element of `elist`.
