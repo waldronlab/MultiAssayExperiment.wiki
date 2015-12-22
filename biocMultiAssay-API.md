@@ -33,8 +33,8 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 ## Structure
 * __Elist__ - slot of class `Elist` containing data for each experiment/assay
     * contains "SimpleList" class from __S4Vectors__
-* __masterPheno__ - slot of class `data.frame` describing the clinical data available across all experiments
-* __sampleMap__ - slot of class `data.frame` of translatable identifiers of samples and participants
+* __masterPheno__ - slot of class `DataFrame` describing the clinical data available across all experiments
+* __sampleMap__ - slot of class `DataFrame` of translatable identifiers of samples and participants
 * __metadata__ - slot of any class providing additional information about the `MultiAssayExperiment` object
 * __drop__ - slot of class `list` to keep a log of all residuals from subset operations
 
@@ -44,7 +44,7 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 	* element names of the `Elist` should match the unique names in the `sampleMap` "assayname" column
 	* sample names contained in the `Elist` should match the sample names in the `sampleMap` "assay" column
 * __masterPheno__
-	* Ensure that this slot is of class `data.frame` 
+	* Ensure that this slot is of class `DataFrame` 
 * __sampleMap__
 	* validity checks include checks for consistency between the `sampleMap` and the `masterPheno` clinical data slot
 		* all names in the `sampleMap` "master" column must be found in the `masterPheno` clinical data slot
@@ -66,7 +66,7 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 ## Validity
 
 * __Elist__
-	* Ensure that method functions such as `[` (bracket), `samples`, and `features` are possible.
+	* Ensure that method functions such as `[` (bracket), `colnames`, and `rownames` are possible.
 
 Data classes tested to work as elements of `Elist` are:
 
@@ -76,7 +76,7 @@ Data classes tested to work as elements of `Elist` are:
 4. `RaggedRangedAssay`
 5. `RangedVcfStack`
 
-Any data class that provides methods for `features()`, `samples()`, and `[` that return vectors can be used as an element of `Elist`.
+Any data class that provides methods for `rownames()`, `colnames()`, and `[` that return vectors can be used as an element of `Elist`.
 
 # Experimental approach to model and plot specifications
 
