@@ -1,13 +1,12 @@
 # Executive summary
 
 The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
-Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `GRangesList`, and `RangedVcfStack`.  Create new `MultiAssayExperiment` instances with the eponymous constructor, with arguments `elist` and `masterPheno`.
+Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RaggedRangedAssay` (inherited from `GRangesList`), and `RangedVcfStack`.  Create new `MultiAssayExperiment` instances with the eponymous constructor, with arguments `elist` and `masterPheno`.
 
 New classes can be added as long as their instances respond to 
-- `samples()`, by returning a character vector of sample identifiers
-- `features()`, by returning a character vector of feature identifiers
-- `[i, j]`, by returning the restriction of the instance to features i and samples j
-- `subsetSample(x, j)`, by returning the restriction of the instance to samples j
+- `colnames()`, by returning a character vector of sample identifiers
+- `rownames()`, by returning a character vector of feature identifiers
+- `[i, j]`, by returning the restriction of the instance to rows i and columns j
 - `assay()`, by returning the numerical assay results in the form of a matrix
 
 # Overview
