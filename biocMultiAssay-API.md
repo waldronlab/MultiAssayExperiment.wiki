@@ -1,7 +1,7 @@
 # Executive summary
 
 The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
-Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RaggedRangedAssay` (inherited from `GRangesList`), and `RangedVcfStack`.  Create new `MultiAssayExperiment` instances with the eponymous constructor, with arguments `elist` and `masterPheno`.
+Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RaggedRangedAssay` (inherited from `GRangesList`), and `RangedVcfStack`.  Create new `MultiAssayExperiment` instances with the eponymous constructor, with arguments `Elist` and `masterPheno`.
 
 New classes can be added as long as their instances respond to 
 - `colnames()`, by returning a character vector of sample identifiers
@@ -31,7 +31,7 @@ Experiments may be *ID-based*, where measurements are indexed identifiers of gen
 The `MultiAssayExperiment` class is the main representation of multiple experiment data. It contains all information required to subset and match sample identifiers with clinical records. 
 
 ## Structure
-* __elist__ - slot of class `elist` containing data for each experiment/assay
+* __Elist__ - slot of class `Elist` containing data for each experiment/assay
     * contains "SimpleList" class from __S4Vectors__
 * __masterPheno__ - slot of class `data.frame` describing the clinical data available across all experiments
 * __sampleMap__ - slot of class `data.frame` of translatable identifiers of samples and participants
@@ -39,36 +39,36 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 * __drop__ - slot of class `list` to keep a log of all residuals from subset operations
 
 ## Validity
-* __elist__
-	* `elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column
-	* element names of the `elist` should match the unique names in the `sampleMap` "assayname" column
-	* sample names contained in the `elist` should match the sample names in the `sampleMap` "assay" column
+* __Elist__
+	* `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column
+	* element names of the `Elist` should match the unique names in the `sampleMap` "assayname" column
+	* sample names contained in the `Elist` should match the sample names in the `sampleMap` "assay" column
 * __masterPheno__
 	* Ensure that this slot is of class `data.frame` 
 * __sampleMap__
 	* validity checks include checks for consistency between the `sampleMap` and the `masterPheno` clinical data slot
 		* all names in the `sampleMap` "master" column must be found in the `masterPheno` clinical data slot
-		* `sampleMap` "assayname" must of equal length as the `elist` experiment data slot
-		* sample identifiers within the `sampleMap` "assay" column must be unique within each element of the `elist`
+		* `sampleMap` "assayname" must of equal length as the `Elist` experiment data slot
+		* sample identifiers within the `sampleMap` "assay" column must be unique within each element of the `Elist`
 	
-*Note*. These validity checks only apply when at least an `elist` slot is provided at `MultiAssayExperiment` object creation.
+*Note*. These validity checks only apply when at least an `Elist` slot is provided at `MultiAssayExperiment` object creation.
 
-# `elist` class
+# `Elist` class
 ## Overview
 
-The `elist` slot and class is the driver for the `MultiAssayExperiment` class as it contains necessary data from experiments and sample identifiers. 
-The purpose of the `elist` is to store results from a set of experiments, as a `SimpleList`. The list has one element per experiment performed.  
+The `Elist` slot and class is the driver for the `MultiAssayExperiment` class as it contains necessary data from experiments and sample identifiers. 
+The purpose of the `Elist` is to store results from a set of experiments, as a `SimpleList`. The list has one element per experiment performed.  
 
 ## Structure
 
-* __elist__ - inherits from `SimpleList` with no additions. Contains separate validity checks and a show method. 
+* __Elist__ - inherits from `SimpleList` with no additions. Contains separate validity checks and a show method. 
 
 ## Validity
 
-* __elist__
+* __Elist__
 	* Ensure that method functions such as `[` (bracket), `samples`, and `features` are possible.
 
-Data classes tested to work as elements of `elist` are:
+Data classes tested to work as elements of `Elist` are:
 
 1. `matrix`
 2. `ExpressionSet`
@@ -76,7 +76,7 @@ Data classes tested to work as elements of `elist` are:
 4. `RaggedRangedAssay`
 5. `RangedVcfStack`
 
-Any data class that provides methods for `features()`, `samples()`, and `[` that return vectors can be used as an element of `elist`.
+Any data class that provides methods for `features()`, `samples()`, and `[` that return vectors can be used as an element of `Elist`.
 
 # Experimental approach to model and plot specifications
 
