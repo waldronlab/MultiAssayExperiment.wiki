@@ -78,6 +78,24 @@ Data classes tested to work as elements of `Elist` are:
 
 Any data class that provides methods for `rownames()`, `colnames()`, and `[` that return vectors can be used as an element of `Elist`.
 
+# `MultiAssayView` class
+## Overview
+
+The `MultiAssayView` class represents an initial step in the subsetting operations of the `MultiAssayExperiment` object. The main purpose of this class is to provide an explicit mechanism for intended and sequential subsetting operations without having to manipulate the full
+`MultiAssayExperiment` object in memory. 
+
+## Structure
+* __query__ - Either a `character` or range-based class 
+* __keeps__ - A `list` representation of matched queries for each assay in the `MultiAssayExperiment`
+* __drops__ - A `list` representation of unmatched queries to be dropped from the `MultiAssayExperiment` object
+* __type__ - An atomic `character` vector indicating the type of subset to be performed
+
+*Revision* 
+
+* __colnames__ 
+* __rownames__
+* __assay__
+ 
 # Experimental approach to model and plot specifications
 
 Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae
