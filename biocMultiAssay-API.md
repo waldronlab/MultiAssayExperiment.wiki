@@ -95,7 +95,12 @@ The `MultiAssayView` class represents an initial step in the subsetting operatio
 * __colnames__ 
 * __rownames__
 * __assay__
- 
+
+# `RangedRaggedAssay` class
+## Overview
+
+The `RangedRaggedAssay` class is an extension of the `GRangesList` Bioconductor class. It is intended to mainly handle copy number data. The visual element of a `RangedRaggedAssay` class includes a ragged table where columns represent the samples and the rows disjoint ranges. This allows for such operations as `colnames` and `rownames`. The `assay` acessor will return available experiment metadata columns. 
+
 # Experimental approach to model and plot specifications
 
 Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae

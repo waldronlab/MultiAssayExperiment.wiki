@@ -1,2 +1,5 @@
 *.swp
 *~
+.Rproj.user
+*.Rproj
+*.html
