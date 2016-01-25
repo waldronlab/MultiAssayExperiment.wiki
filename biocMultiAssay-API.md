@@ -1,7 +1,7 @@
 # Executive summary
 
 The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
-Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RaggedRangedAssay` (inherited from `GRangesList`), and `RangedVcfStack`.  Create new `MultiAssayExperiment` instances with the eponymous constructor, with arguments `Elist` and `masterPheno`.
+Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RangedRaggedAssay` (inherited from `GRangesList`), and `RangedVcfStack` (defined in the yriMulti package in bioc-devel).  Create new `MultiAssayExperiment` instances with the eponymous constructor, minimally with the argument `Elist`, potentially also with the arguments `pData` and `sampleMap`.
 
 New classes can be added as long as their instances respond to 
 - `colnames()`, by returning a character vector of sample identifiers
@@ -23,7 +23,7 @@ The most important class exported by this package is the `MultiAssayExperiment` 
 
 Experiments may be *ID-based*, where measurements are indexed identifiers of genes, microRNA, proteins, microbes, etc.  Alternatively, experiments may be *range-based*, where measurements correspond to genomic ranges that can be represented as `GRanges` objects, such as gene expression or copy number.  Note that for ID-based experiments, there is no requirement that the same IDs be present for different experiments.  For range-based experiments, there is also no requirement that the same ranges be present for different experiments; furthermore, it is possible for different samples within an experiment to be represented by different ranges.
 
-**samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements are indexed either by identifiers (IDs) or ranges, and these IDs or ranges are referred to here as *features*.
+**samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements are indexed either by identifiers (IDs) or ranges.  In the datasets, columns refer to samples, and rows refer to genomic features that are represented by IDs or ranges.
 
 # `MultiAssayExperiment` class
 ## Overview
@@ -33,17 +33,17 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 ## Structure
 * __Elist__ - slot of class `Elist` containing data for each experiment/assay
     * contains "SimpleList" class from __S4Vectors__
-* __masterPheno__ - slot of class `DataFrame` describing the clinical data available across all experiments
+* __pData__ - slot of class `DataFrame` describing the clinical data available across all experiments
 * __sampleMap__ - slot of class `DataFrame` of translatable identifiers of samples and participants
 * __metadata__ - slot of any class providing additional information about the `MultiAssayExperiment` object
-* __drop__ - slot of class `list` to keep a log of all residuals from subset operations
+* __drops__ - slot of class `list` to keep a log of all residuals from subset operations
 
 ## Validity
 * __Elist__
 	* `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column
 	* element names of the `Elist` should match the unique names in the `sampleMap` "assayname" column
 	* sample names contained in the `Elist` should match the sample names in the `sampleMap` "assay" column
-* __masterPheno__
+* __pData__
 	* Ensure that this slot is of class `DataFrame` 
 * __sampleMap__
 	* validity checks include checks for consistency between the `sampleMap` and the `masterPheno` clinical data slot
@@ -78,7 +78,27 @@ Data classes tested to work as elements of `Elist` are:
 
 Any data class that provides methods for `rownames()`, `colnames()`, and `[` that return vectors can be used as an element of `Elist`.
 
-# `MultiAssayView` class
+# `RangedRaggedAssay` class
+## Overview
+
+The `RangedRaggedAssay` class is an extension of the `GRangesList` Bioconductor class. It is intended to mainly handle segmented copy number data. The visual element of a `RangedRaggedAssay` class includes a ragged table where columns represent the samples and the rows disjoint ranges. This class allows for such operations as `colnames` and `rownames`. The `assay` acessor will return available experiment metadata columns. 
+
+# Experimental approach to model and plot specifications
+
+Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae
+can refer to the element names to select assays.  The `allLM_pw` function operates on four basic
+inputs: a formula, a MultiAssayExperiment instance, and two optional transformation functions.
+`mylms = allLM_pw(a~b, mae)` will compute all pairwise regressions of features in element `a` of `mae`
+on features in element `b` of `mae`.  The result is a list with two components: the list of all `lm()`
+fits, and a list of t-statistics for slopes.
+
+`pwplot(a~b, f1~f2, mae)` will obtain feature `f1` from element `a` of `mae` and `f2` from element `b` of `mae`
+and form the scatterplot of feature values across all samples common to the two assays.
+
+# Coming: `MultiAssayView` class
+
+This is not yet part of the official API, but is here as a placeholder.
+
 ## Overview
 
 The `MultiAssayView` class represents an initial step in the subsetting operations of the `MultiAssayExperiment` object. The main purpose of this class is to provide an explicit mechanism for intended and sequential subsetting operations without having to manipulate the full
@@ -95,20 +115,3 @@ The `MultiAssayView` class represents an initial step in the subsetting operatio
 * __colnames__ 
 * __rownames__
 * __assay__
-
-# `RangedRaggedAssay` class
-## Overview
-
-The `RangedRaggedAssay` class is an extension of the `GRangesList` Bioconductor class. It is intended to mainly handle copy number data. The visual element of a `RangedRaggedAssay` class includes a ragged table where columns represent the samples and the rows disjoint ranges. This allows for such operations as `colnames` and `rownames`. The `assay` acessor will return available experiment metadata columns. 
-
-# Experimental approach to model and plot specifications
-
-Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae
-can refer to the element names to select assays.  The `allLM_pw` function operates on four basic
-inputs: a formula, a MultiAssayExperiment instance, and two optional transformation functions.
-`mylms = allLM_pw(a~b, mae)` will compute all pairwise regressions of features in element `a` of `mae`
-on features in element `b` of `mae`.  The result is a list with two components: the list of all `lm()`
-fits, and a list of t-statistics for slopes.
-
-`pwplot(a~b, f1~f2, mae)` will obtain feature `f1` from element `a` of `mae` and `f2` from element `b` of `mae`
-and form the scatterplot of feature values across all samples common to the two assays.
