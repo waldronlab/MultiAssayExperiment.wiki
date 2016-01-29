@@ -3,11 +3,7 @@
 The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
 Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RangedRaggedAssay` (inherited from `GRangesList`), and `RangedVcfStack` (defined in the yriMulti package in bioc-devel).  Create new `MultiAssayExperiment` instances with the eponymous constructor, minimally with the argument `Elist`, potentially also with the arguments `pData` and `sampleMap`.
 
-New classes can be added as long as their instances respond to 
-- `colnames()`, by returning a character vector of sample identifiers
-- `rownames()`, by returning a character vector of feature identifiers
-- `[i, j]`, by returning the restriction of the instance to rows i and columns j
-- `assay()`, by returning the numerical assay results in the form of a matrix
+Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `assay()`, and these methods behave they do for `RangedRaggedAssay()`. See the `Elist` section for more details.
 
 # Overview
 
@@ -21,9 +17,17 @@ The most important class exported by this package is the `MultiAssayExperiment` 
 
 **experiment**. A set of assays of a single type performed on some or all of the biological units.  It is permissible that an experiment may be performed only on a subset of the biological units, and may be performed in duplicate on some of the biological units.  For example, an *experiment* could be somatic mutation calls for some or all of the biological units.  
 
-Experiments may be *ID-based*, where measurements are indexed identifiers of genes, microRNA, proteins, microbes, etc.  Alternatively, experiments may be *range-based*, where measurements correspond to genomic ranges that can be represented as `GRanges` objects, such as gene expression or copy number.  Note that for ID-based experiments, there is no requirement that the same IDs be present for different experiments.  For range-based experiments, there is also no requirement that the same ranges be present for different experiments; furthermore, it is possible for different samples within an experiment to be represented by different ranges.
+Data from multiple experiments are stored in a list object called the `Elist`, which provides flexibility for partially overlapping samples (column names) and features (row names), while keeping samples correctly matched to study-level metadata and to other experiments on the same samples.
 
-**samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements are indexed either by identifiers (IDs) or ranges.  In the datasets, columns refer to samples, and rows refer to genomic features that are represented by IDs or ranges.
+Experiments may be *ID-based*, where measurements are indexed identifiers of genes, microRNA, proteins, microbes, etc.  Alternatively, experiments may be *range-based*, where measurements correspond to genomic ranges that can be represented as `GRanges` objects, such as gene expression or copy number.  Note that for ID-based experiments, there is no requirement that the same IDs be present for different experiments.  For range-based experiments, there is also no requirement that the same ranges be present for different experiments; furthermore, it is possible for different samples within an experiment to be represented by different ranges.  Note however that even ranged-based features must be named, so that genomic features can be referred to by character IDs.  The following data classes have so far been tested to work as elements of `Elist`:
+
+1. `matrix`: the most basic class for ID-based datasets, could be used for example for gene expression summarized per-gene, microRNA, metabolomics, or microbiome data.
+2. `ExpressionSet`: A richer representation for ID-based datasets, could be used for the same types of data as `matrix`, but storing additional assay-level metadata.
+3. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning that one set of genomic ranges are assayed for multiple samples. Could be used for gene expression, methylation, or other data types referring to genomic positions.
+4. `RaggedRangedAssay`: For non-rectangular (ragged) ranged-based datasets, meaning that a potentially different set of genomic ranges are assayed for each sample.  A typical example would be segmented copy number, where segmentation of copy number alterations occurs and different genomic locations in each sample.
+5. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack` class defined in gQTLstats package)
+
+**samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements *must be indexed by character IDs*, however datasets may be ID-based (such as matrix or ExpressionSet) or range-based (such as RangedSummarizedExperiment).  In the experimental datasets, columns refer to samples, and rows refer to genomic features that are represented by IDs or ranges.
 
 # `MultiAssayExperiment` class
 ## Overview
@@ -66,17 +70,14 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 ## Validity
 
 * __Elist__
-	* Ensure that method functions such as `[` (bracket), `colnames`, and `rownames` are possible.
+	* Ensure that method functions `[` (bracket), `colnames`, `rownames`, and `assay` are possible.
 
-Data classes tested to work as elements of `Elist` are:
+Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows:
 
-1. `matrix`
-2. `ExpressionSet`
-3. `RangedSummarizedExperiment`
-4. `RaggedRangedAssay`
-5. `RangedVcfStack`
-
-Any data class that provides methods for `rownames()`, `colnames()`, and `[` that return vectors can be used as an element of `Elist`.
+- `colnames()`, by returning a character vector of sample identifiers
+- `rownames()`, by returning a character vector of feature identifiers
+- `[i, j]`, by returning the restriction of the instance to rows i and columns j
+- `assay()`, by returning the numerical assay results in the form of a matrix
 
 # `RangedRaggedAssay` class
 ## Overview
