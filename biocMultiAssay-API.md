@@ -25,7 +25,7 @@ Experiments may be *ID-based*, where measurements are indexed identifiers of gen
 2. `ExpressionSet`: A richer representation for ID-based datasets, could be used for the same types of data as `matrix`, but storing additional assay-level metadata.
 3. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning that one set of genomic ranges are assayed for multiple samples. Could be used for gene expression, methylation, or other data types referring to genomic positions.
 4. `RaggedRangedAssay`: For non-rectangular (ragged) ranged-based datasets, meaning that a potentially different set of genomic ranges are assayed for each sample.  A typical example would be segmented copy number, where segmentation of copy number alterations occurs and different genomic locations in each sample.
-5. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack` class defined in gQTLstats package)
+5. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack` class defined in GenomicFiles package)
 
 **samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements *must be indexed by character IDs*, however datasets may be ID-based (such as matrix or ExpressionSet) or range-based (such as RangedSummarizedExperiment).  In the experimental datasets, columns refer to samples, and rows refer to genomic features that are represented by IDs or ranges.
 
