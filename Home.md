@@ -1,6 +1,6 @@
-Welcome to the biocMultiAssay wiki!
+Welcome to the MultiAssayExperiment wiki!
 
-To access our API, please go to [biocMultiAssay API](https://github.com/vjcitn/biocMultiAssay/wiki/biocMultiAssay-API)
+To access our API, please go to [MultiAssayExperiment API](https://github.com/vjcitn/MultiAssayExperiment/wiki/MultiAssayExperiment-API)
 
 http://cran.r-project.org/web/packages/cgdsr/vignettes/cgdsr.pdf looks relevant in various respects
 
