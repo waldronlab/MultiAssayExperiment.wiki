@@ -3,7 +3,7 @@
 The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
 Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RangedRaggedAssay` (inherited from `GRangesList`), and `RangedVcfStack` (defined in the yriMulti package in bioc-devel).  Create new `MultiAssayExperiment` instances with the eponymous constructor, minimally with the argument `Elist`, potentially also with the arguments `pData` and `sampleMap`.
 
-Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `assay()`, and these methods behave they do for `RangedRaggedAssay()`. See the `Elist` section for more details.
+Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `assay()`, and these methods behave as they do for `RangedRaggedAssay()`. See the `Elist` section for more details.
 
 # Overview
 
