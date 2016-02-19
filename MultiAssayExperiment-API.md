@@ -78,6 +78,7 @@ Any data class that provides the following methods can be used as an element of 
 - `rownames()`, by returning a character vector of feature identifiers
 - `[i, j]`, by returning the restriction of the instance to rows i and columns j
 - `assay()`, by returning the numerical assay results in the form of a matrix
+- `dim()`, by returning integer vector of length two for row and column length
 
 # `RangedRaggedAssay` class
 ## Overview
