@@ -43,17 +43,17 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 * __drops__ - slot of class `list` to keep a log of all residuals from subset operations
 
 ## Validity
-1. __Elist__
-  i. `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column
-  ii. element names of the `Elist` should match the unique names in the `sampleMap` "assayname" column
-  iii. sample names contained in the `Elist` should match the sample names in the `sampleMap` "assay" column
-2. __pData__
-  i. Ensure that this slot is of class `DataFrame` 
-3. __sampleMap__
+1. __Elist__ 
+    a) `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column  
+    b) element names of the `Elist` should match the unique names in the `sampleMap` "assayname" column
+    c) sample names contained in the `Elist` should match the sample names in the `sampleMap` "assay" column
+2. __pData__ 
+  1. Ensure that this slot is of class `DataFrame` 
+3. __sampleMap__ 
 * validity checks include checks for consistency between the `sampleMap` and the `pData` clinical data slot
-  i. all names in the `sampleMap` "master" column must be found in the `pData` clinical data slot
-  ii. `sampleMap` "assayname" must of equal length as the `Elist` experiment data slot
-  iii. sample identifiers within the `sampleMap` "assay" column must be unique within each element of the `Elist`
+  1. all names in the `sampleMap` "master" column must be found in the `pData` clinical data slot
+  2. `sampleMap` "assayname" must of equal length as the `Elist` experiment data slot
+  3. sample identifiers within the `sampleMap` "assay" column must be unique within each element of the `Elist`
 
 *Note*. These validity checks only apply when at least an `Elist` slot is provided at `MultiAssayExperiment` object creation.
 
@@ -70,7 +70,7 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 ## Validity
 
 1. __Elist__
-  i. Ensure that method functions `[` (bracket), `colnames`, `rownames`, `assay`, and `dim` are possible.
+  1. Ensure that method functions `[` (bracket), `colnames`, `rownames`, `assay`, and `dim` are possible.
 
 Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. This is "template" behavior, but not explicit requirements:
 
