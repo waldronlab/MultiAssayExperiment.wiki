@@ -51,8 +51,7 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 2. __pData__ 
   1. Ensure that this slot is of class `DataFrame` 
 
-3. __sampleMap__ 
-  * validity checks include checks for consistency between the `sampleMap` and the `pData` clinical data slot
+3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `pData` clinical data slot
   1. all names in the `sampleMap` "master" column must be found in the `pData` clinical data slot
   2. `sampleMap` "assayname" must of equal length as the `Elist` experiment data slot
   3. sample identifiers within the `sampleMap` "assay" column must be unique within each element of the `Elist`
