@@ -72,6 +72,7 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 
 1. __Elist__
   1. Ensure that method functions `[` (bracket), `colnames`, `rownames`, `assay`, and `dim` are possible.
+  2. Ensure that dimensions of non-zero length in each Elist element have non-null `rownames` and `colnames`.
 
 Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. This is "template" behavior, but not explicit requirements:
 
