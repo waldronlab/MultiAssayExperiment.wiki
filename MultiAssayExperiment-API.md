@@ -71,13 +71,13 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 ## Validity
 
 1. __Elist__
-  1. Ensure that method functions `[` (bracket), `colnames`, `rownames`, `assay`, and `dim` are possible.
+  1. Ensure that method functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
   2. Ensure that dimensions of non-zero length in each `Elist` element have non-null `rownames` and `colnames`.
 
 **Rationale**
 
 1. __Elist__ element requirements
-  1. The requirement of methods `[` (bracket), `colnames`, `rownames`, `assay`, and `dim` allow for predictable subsetting operations and metadata acquisition.
+  1. The requirement of methods `[` (bracket), `colnames`, `rownames`, and `dim` allow for predictable subsetting operations and metadata acquisition.
   2. Standard subsetting by columns or rows match character vectors to the rownames or colnames, so any Elist element with more than zero columns must have non-NULL colnames, and elements with more than zero rows must have non-NULL rownames.
 
 Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. This is "template" behavior, but not explicit requirements:
@@ -85,13 +85,19 @@ Any data class that provides the following methods can be used as an element of 
 - `colnames()`, by returning a character vector of sample identifiers
 - `rownames()`, by returning a character vector of feature identifiers
 - `[i, j]`, by returning the restriction of the instance to rows i and columns j
-- `assay()`, by returning the numerical assay results in the form of a matrix
 - `dim()`, by returning integer vector of length two for row and column length
 
 # `RangedRaggedAssay` class
 ## Overview
 
 The `RangedRaggedAssay` class is an extension of the `GRangesList` Bioconductor class. It is intended to mainly handle segmented copy number data. The visual element of a `RangedRaggedAssay` class includes a ragged table where columns represent the samples and the rows disjoint ranges. This class allows for such operations as `colnames` and `rownames`. The `assay` acessor will return available experiment metadata columns. 
+
+# Optional validity checks for developers
+
+## `hasAssay` function
+
+The standard `assay` functionality allows the user to obtain a numeric matrix of data.
+The current `hasAssay` function includes a "soft" check that ensures all classes in an existing `MultiAssayExperiment` class object have listed `assay` methods via the `hasMethods` function. For convenience, the argument passed to the `hasAssay` function can either be a `MultiAssayExperiment` or a `list` class object.
 
 # Experimental approach to model and plot specifications
 
