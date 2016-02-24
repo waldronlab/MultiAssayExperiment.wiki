@@ -78,7 +78,7 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 
 1. __Elist__ element requirements
   1. The requirement of methods `[` (bracket), `colnames`, `rownames`, `assay`, and `dim` allow for predictable subsetting operations and metadata acquisition.
-  2. Subsetting operations require that all rows and columns of every `Elist` element be present.
+  2. Subsetting operations require that rownames and colnames be non-NULL for every `Elist` element.
 
 Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. This is "template" behavior, but not explicit requirements:
 
