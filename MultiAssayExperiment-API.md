@@ -45,15 +45,14 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 ## Validity
 1. __Elist__
   1. `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column.
-  2. Element names of the `Elist` should be a 1:1 match to the unique names in the `sampleMap` "assayname" column.
+  2. Element names of the `Elist` should be found in the `sampleMap` "assayname" column.
   3. For each Elist element (say for an element named "assay X"), the colnames of that element must match 1:1 to the "assay" column of the sampleMap, within the rows where the "assayname" equals the name of that Elist element (in this example, "assay X"). The order does not need to be the same.
 2. __pData__ 
   1. Ensure that this slot is of class `DataFrame` 
 
-3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `pData` clinical data slot
+3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `pData` primary (or phenotype) data slot
   1. all names in the `sampleMap` "master" column must be found in the rownames of the `pData` DataFrame.
-  2. `sampleMap` "assayname" must of equal length as the `Elist` experiment data slot
-  3. sample identifiers within the `sampleMap` "assay" column must be unique within each element of the `Elist`
+  2. Within rows of `sampleMap` corresponding to a single value in the "assayname" column, there can be no duplicated values in the "assay" column.
 
 *Note*. These validity checks only apply when at least an `Elist` slot is provided at `MultiAssayExperiment` object creation.
 
