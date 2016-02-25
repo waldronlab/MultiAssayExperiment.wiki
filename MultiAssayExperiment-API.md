@@ -44,9 +44,9 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 
 ## Validity
 1. __Elist__
-  1. `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column  
-  2. element names of the `Elist` should match the unique names in the `sampleMap` "assayname" column
-  3. sample names contained in the `Elist` should match the sample names in the `sampleMap` "assay" column
+  1. `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column.
+  2. Element names of the `Elist` should be a 1:1 match to the unique names in the `sampleMap` "assayname" column.
+  3. For each `Elist` element (say for an element named "assay X"), the colnames of that element must be found in the "assay" column of the `sampleMap`, within the rows where the "assayname" equals the name of that `Elist` element (in this example, "assay X").
 
 2. __pData__ 
   1. Ensure that this slot is of class `DataFrame` 
@@ -70,9 +70,9 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 
 ## Validity
 
-1. __Elist__
-  1. Ensure that method functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
-  2. Ensure that dimensions of non-zero length in each `Elist` element have non-null `rownames` and `colnames`.
+1. __Elist__ elements
+  1. For data classes stored in each `Elist` element, ensure that method functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
+  2. For each `Elist` element, ensure that dimensions of non-zero length in each `Elist` element have non-null `rownames` and `colnames`.
 
 **Rationale**
 
