@@ -3,7 +3,7 @@
 The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
 Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RangedRaggedAssay` (inherited from `GRangesList`), and `RangedVcfStack` (defined in the yriMulti package in bioc-devel).  Create new `MultiAssayExperiment` instances with the eponymous constructor, minimally with the argument `Elist`, potentially also with the arguments `pData` and `sampleMap`.
 
-Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `assay()`. See the [Elist](https://github.com/vjcitn/MultiAssayExperiment/wiki/MultiAssayExperiment-API#elist-class) section for details on requirements for incorporating new data classes.
+Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the [Elist](https://github.com/vjcitn/MultiAssayExperiment/wiki/MultiAssayExperiment-API#elist-class) section for details on requirements for incorporating new data classes.
 
 # Overview
 
@@ -80,7 +80,7 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
   1. The requirement of methods `[` (bracket), `colnames`, `rownames`, and `dim` allow for predictable subsetting operations and metadata acquisition.
   2. Standard subsetting by columns or rows match character vectors to the rownames or colnames, so any Elist element with more than zero columns must have non-NULL colnames, and elements with more than zero rows must have non-NULL rownames.
 
-Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. This is "template" behavior, but not explicit requirements:
+Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. These are "template" behavior, but not explicit requirements:
 
 - `colnames()`, by returning a character vector of sample identifiers
 - `rownames()`, by returning a character vector of feature identifiers
