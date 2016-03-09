@@ -5,6 +5,8 @@ Currently the class can handle assays that are organized as instances of `Ranged
 
 Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the [Elist](https://github.com/vjcitn/MultiAssayExperiment/wiki/MultiAssayExperiment-API#elist-class) section for details on requirements for incorporating new data classes.
 
+__*Note:*__ For a brief visual summary of classes and methods involved in the package, please enter `API(TRUE)` after loading the package to envoke the API explorer shiny dashboard.
+
 # Overview
 
 The most important class exported by this package is the `MultiAssayExperiment` for coordinated representation of multiple experiments on partially overlapping samples, with associated metadata at the level of entire study and the level of "biological unit".  The biological unit may be a patient, plant, yeast strain, etc.  This package is designed around the following hierarchy of information:
@@ -129,3 +131,4 @@ The `MultiAssayView` class represents an initial step in the subsetting operatio
 * __colnames__ 
 * __rownames__
 * __assay__
+
