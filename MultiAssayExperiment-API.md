@@ -25,9 +25,10 @@ Experiments may be *ID-based*, where measurements are indexed identifiers of gen
 
 1. `matrix`: the most basic class for ID-based datasets, could be used for example for gene expression summarized per-gene, microRNA, metabolomics, or microbiome data.
 2. `ExpressionSet`: A richer representation for ID-based datasets, could be used for the same types of data as `matrix`, but storing additional assay-level metadata.
-3. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning that one set of genomic ranges are assayed for multiple samples. Could be used for gene expression, methylation, or other data types referring to genomic positions.
-4. `RaggedRangedAssay`: For non-rectangular (ragged) ranged-based datasets, meaning that a potentially different set of genomic ranges are assayed for each sample.  A typical example would be segmented copy number, where segmentation of copy number alterations occurs and different genomic locations in each sample.
-5. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack` class defined in GenomicFiles package)
+3. `SummarizedExperiment`: Another rich representation for ID-based matrix-like datasets
+4. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning that one set of genomic ranges are assayed for multiple samples. Could be used for gene expression, methylation, or other data types referring to genomic positions.
+5. `RaggedRangedAssay`: For non-rectangular (ragged) ranged-based datasets, meaning that a potentially different set of genomic ranges are assayed for each sample.  A typical example would be segmented copy number, where segmentation of copy number alterations occurs and different genomic locations in each sample.
+6. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack` class defined in GenomicFiles package)
 
 **samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements *must be indexed by character IDs*, however datasets may be ID-based (such as matrix or ExpressionSet) or range-based (such as RangedSummarizedExperiment).  In the experimental datasets, columns refer to samples, and rows refer to genomic features that are represented by IDs or ranges.
 
@@ -83,9 +84,9 @@ The purpose of the `Elist` is to store results from a set of experiments, as a `
 Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. These are "template" behavior, but not explicit requirements:
 
 - `colnames()`, by returning a character vector of sample identifiers
-- `rownames()`, by returning a character vector of feature identifiers
+- `rownames()`, by returning a character vector of feature identifiers, such as for genes, proteins, etc
 - `[i, j]`, by returning the restriction of the instance to rows i and columns j
-- `dim()`, by returning integer vector of length two for row and column length
+- `dim()`, by returning integer vector of length two for the number of rows and columns
 
 # `RangedRaggedAssay` class
 ## Overview
