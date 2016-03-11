@@ -63,11 +63,11 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 ## Overview
 
 The `Elist` slot and class is the driver for the `MultiAssayExperiment` class as it contains necessary data from experiments and sample identifiers. 
-The purpose of the `Elist` is to store results from a set of experiments, as a `SimpleList`. The list has one element per experiment performed.  
+The purpose of the `Elist` is to store results from a set of experiments, as a `SimpleList`. Each element in the Elist represents an experiment performed. All Elist elements should be named. 
 
 ## Structure
 
-* __Elist__ - inherits from `SimpleList` with no additions. Contains separate validity checks and a show method. 
+* __Elist__ - inherits from `SimpleList` with no additions. Contains separate validity checks and a show method.
 
 ## Validity
 
