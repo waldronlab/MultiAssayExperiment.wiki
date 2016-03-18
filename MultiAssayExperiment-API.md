@@ -100,6 +100,33 @@ The `RangedRaggedAssay` class is an extension of the `GRangesList` Bioconductor 
 The standard `assay` functionality allows the user to obtain a numeric matrix of data.
 The current `hasAssay` function includes a "soft" check that ensures all classes in an existing `MultiAssayExperiment` class object have listed `assay` methods via the `hasMethods` function. For convenience, the argument passed to the `hasAssay` function can either be a `MultiAssayExperiment` or a `list` class object.
 
+# Subset methods
+## Overview 
+
+A couple of methods for subsetting were created for the `MultiAssayExperiment` with a user-friendly interface in mind. Both the bracket notation `[` and `subset` methods are available. Each allows for subsetting via `numeric`, `character`, and `logical` vectors. Additional support for `list` and `List` objects is available. 
+
+### Bracket `[` subsetting
+
+Users are able to subset by:
+
+- `rows`
+- `columns`
+- `assays`
+
+respectively, within the bracket notation and seperated by commas `,`. 
+When subsetting a `MultiAssayExperiment` via a `numeric` vector, all `rows` and `columns` of each element in the `Elist` will be subset by that vector. `assay`s will be subset appropriately.
+When using a `character` vector, consideration is taken when subsetting a `RangedRaggedAssay` class by `rownames`. The `character`s in the vector will be matched against the `rownames` of the `RangedRaggedAssay` as with all other `Elist` elements. The equivalent operation is performed for `colnames` and `assays` of the `MultiAssayExperiment`.
+Logical vectors will be passed to all dimensions of the `MultiAssayExperiment` (i.e., `rows`, `columns`, `assays`) and recycled as necessary.
+Subsetting with objects of class `list` or `List` decendants will be allowed only if the length of such list is the same as that of the number of experiments in the `Elist`. The order of such lists is not checked and it is up to the user to ensure that the ordering is the same as that of the `MultiAssayExperiment`. Subsetting with `list`s and `List` decendants is only available for `rows` and `columns`.
+
+#### Use of `GRanges` object to subset
+
+In the instance where the user needs to find overlaps between objects containing genomic ranges (i.e., `RangedRaggedAssay`), the user may introduce a `GRanges` class object to make use of the `findOverlaps` functionality for subsetting. Additional arguments may be passed on to either the `subset` function or inside the bracket `[` notation. See `?getHits` for more details.
+
+### `subset` method function
+
+All operations using the `subset` function are as described above with the only difference in that the user must specify what type of subetting operation is to take place. This can be done by setting the `method` argument to either `rows`, `columns`, or `assays`. When subsetting with a `GRanges` class object, it is understood that `rownames` are of interest.
+
 # Experimental approach to model and plot specifications
 
 Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae
