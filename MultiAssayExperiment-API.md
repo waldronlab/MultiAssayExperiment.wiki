@@ -49,7 +49,7 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 1. __Elist__
   1. `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column.
   2. Element names of the `Elist` should be found in the `sampleMap` "assayname" column.
-  3. For each Elist element (say for an element named "assay X"), the colnames of that element must be found in the "assay" column of the sampleMap within the rows where the "assayname" equals the name of that Elist element (in this example, "assay X"). The order does not need to be the same.
+  3. For each Elist element (say for an element named "assay X"), the colnames of that element must be identical to the sorted character string found in the "assay" column of the sampleMap within the rows where the "assayname" equals the name of that Elist element (in this example, "assay X"). The order does not need to be the same.
 2. __pData__ 
   1. Ensure that this slot is of class `DataFrame` 
 
