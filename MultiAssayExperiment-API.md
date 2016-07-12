@@ -5,7 +5,7 @@ Currently the class can handle assays that are organized as instances of `Ranged
 
 Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the [ExperimentList](#ExperimentList) section for details on requirements for incorporating new data classes.
 
-__*Note:*__ For a brief visual summary of classes and methods involved in the package, please enter `API()` after loading the package to invoke the API explorer shiny dashboard
+__*Note:*__ For a brief visual summary of classes and methods involved in the package, please enter `API(shiny = TRUE)` after loading the package to invoke the API explorer shiny dashboard
 
 # Overview
 
