@@ -1,9 +1,9 @@
 # Executive summary
 
 The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
-Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RangedRaggedAssay` (inherited from `GRangesList`), and `RangedVcfStack` (defined in the yriMulti package in bioc-devel).  Create new `MultiAssayExperiment` instances with the eponymous constructor, minimally with the argument `Elist`, potentially also with the arguments `pData` and `sampleMap`.
+Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RangedRaggedAssay` (inherited from `GRangesList`), and `RangedVcfStack` (defined in the yriMulti package in bioc-devel).  Create new `MultiAssayExperiment` instances with the eponymous constructor, minimally with the argument `ExperimentList`, potentially also with the arguments `pData` and `sampleMap`.
 
-Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the [Elist](https://github.com/vjcitn/MultiAssayExperiment/wiki/MultiAssayExperiment-API#elist-class) section for details on requirements for incorporating new data classes.
+Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the [ExperimentList](#ExperimentList) section for details on requirements for incorporating new data classes.
 
 __*Note:*__ For a brief visual summary of classes and methods involved in the package, please enter `API(TRUE)` after loading the package to invoke the API explorer shiny dashboard
 
@@ -19,9 +19,9 @@ The most important class exported by this package is the `MultiAssayExperiment` 
 
 **experiment**. A set of assays of a single type performed on some or all of the biological units.  It is permissible that an experiment may be performed only on a subset of the biological units, and may be performed in duplicate on some of the biological units.  For example, an *experiment* could be somatic mutation calls for some or all of the biological units.  
 
-Data from multiple experiments are stored in a list object called the `Elist`, which provides flexibility for partially overlapping samples (column names) and features (row names), while keeping samples correctly matched to study-level metadata and to other experiments on the same samples.
+Data from multiple experiments are stored in a list object called the `ExperimentList`, which provides flexibility for partially overlapping samples (column names) and features (row names), while keeping samples correctly matched to study-level metadata and to other experiments on the same samples.
 
-Experiments may be *ID-based*, where measurements are indexed identifiers of genes, microRNA, proteins, microbes, etc.  Alternatively, experiments may be *range-based*, where measurements correspond to genomic ranges that can be represented as `GRanges` objects, such as gene expression or copy number.  Note that for ID-based experiments, there is no requirement that the same IDs be present for different experiments.  For range-based experiments, there is also no requirement that the same ranges be present for different experiments; furthermore, it is possible for different samples within an experiment to be represented by different ranges.  Note however that even ranged-based features must be named, so that genomic features can be referred to by character IDs.  The following data classes have so far been tested to work as elements of `Elist`:
+Experiments may be *ID-based*, where measurements are indexed identifiers of genes, microRNA, proteins, microbes, etc.  Alternatively, experiments may be *range-based*, where measurements correspond to genomic ranges that can be represented as `GRanges` objects, such as gene expression or copy number.  Note that for ID-based experiments, there is no requirement that the same IDs be present for different experiments.  For range-based experiments, there is also no requirement that the same ranges be present for different experiments; furthermore, it is possible for different samples within an experiment to be represented by different ranges.  Note however that even ranged-based features must be named, so that genomic features can be referred to by character IDs.  The following data classes have so far been tested to work as elements of `ExperimentList`:
 
 1. `matrix`: the most basic class for ID-based datasets, could be used for example for gene expression summarized per-gene, microRNA, metabolomics, or microbiome data.
 2. `ExpressionSet`: A richer representation for ID-based datasets, could be used for the same types of data as `matrix`, but storing additional assay-level metadata.
@@ -38,50 +38,54 @@ Experiments may be *ID-based*, where measurements are indexed identifiers of gen
 The `MultiAssayExperiment` class is the main representation of multiple experiment data. It contains all information required to subset and match sample identifiers with clinical records. 
 
 ## Structure
-* __Elist__ - slot of class `Elist` containing data for each experiment/assay
+* __ExperimentList__ - slot of class `ExperimentList` containing data for each experiment/assay
     * contains "SimpleList" class from __S4Vectors__
+    * access using "experiments"
 * __pData__ - slot of class `DataFrame` describing the clinical data available across all experiments
 * __sampleMap__ - slot of class `DataFrame` of translatable identifiers of samples and participants
 * __metadata__ - slot of any class providing additional information about the `MultiAssayExperiment` object
 * __drops__ - slot of class `list` to keep a log of all residuals from subset operations
 
 ## Validity
-1. __Elist__
-  1. `Elist` `length` should be the same as the unique length of the `sampleMap` "assayname" column.
-  2. Element names of the `Elist` should be found in the `sampleMap` "assayname" column.
-  3. For each Elist element (say for an element named "assay X"), the colnames of that element must be identical to the sorted character string found in the "assay" column of the sampleMap within the rows where the "assayname" equals the name of that Elist element (in this example, "assay X"). The order does not need to be the same.
+1. __ExperimentList__
+  1. `ExperimentList` `length` should be the same as the unique length of the `sampleMap` "assayname" column.
+  2. Element names of the `ExperimentList` should be found in the `sampleMap` "assayname" column.
+  3. For each ExperimentList element (say for an element named "assay X"), the colnames of that element must be identical to the sorted character string found in the "assay" column of the sampleMap within the rows where the "assayname" equals the name of that ExperimentList element (in this example, "assay X"). The order does not need to be the same.
+
 2. __pData__ 
   1. Ensure that this slot is of class `DataFrame` 
 
 3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `pData` primary (or phenotype) data slot
-  1. all names in the `sampleMap` "master" column must be found in the rownames of the `pData` DataFrame.
+  1. all names in the `sampleMap` "primary" column must be found in the rownames of the `pData` DataFrame.
   2. Within rows of `sampleMap` corresponding to a single value in the "assayname" column, there can be no duplicated values in the "assay" column.
 
-*Note*. These validity checks only apply when at least an `Elist` slot is provided at `MultiAssayExperiment` object creation.
+*Note*. These validity checks only apply when at least an `ExperimentList` slot is provided at `MultiAssayExperiment` object creation.
 
-# `Elist` class
+<a name="ExperimentList">
+# `ExperimentList` class
+</a>
 ## Overview
 
-The `Elist` slot and class is the driver for the `MultiAssayExperiment` class as it contains necessary data from experiments and sample identifiers. 
-The purpose of the `Elist` is to store results from a set of experiments, as a `SimpleList`. Each element in the Elist represents an experiment performed. All Elist elements should be named. 
+The `ExperimentList` slot and class is the driver for the `MultiAssayExperiment` class as it contains necessary data from experiments and sample identifiers. 
+The purpose of the `ExperimentList` is to store results from a set of experiments, as a `SimpleList`. Each element in the ExperimentList represents an experiment performed. All ExperimentList elements should be named. 
 
 ## Structure
 
-* __Elist__ - inherits from `SimpleList` with no additions. Contains separate validity checks and a show method.
+* __ExperimentList__ - inherits from `SimpleList` with no additions. Contains separate validity checks and a show method.
 
 ## Validity
 
-1. __Elist__ elements
-  1. For data classes stored in each `Elist` element, ensure that method functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
-  2. For each `Elist` element, ensure that dimensions of non-zero length in each `Elist` element have non-null `rownames` and `colnames`.
+1. __ExperimentList__ elements
+  1. For data classes stored in each `ExperimentList` element, ensure that method functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
+  2. For each `ExperimentList` element, ensure that dimensions of non-zero length in each `ExperimentList` element have non-null `rownames` and `colnames`.
 
 **Rationale**
 
-1. __Elist__ element requirements
+1. __ExperimentList__ element requirements
   1. The requirement of methods `[` (bracket), `colnames`, `rownames`, and `dim` allow for predictable subsetting operations and metadata acquisition.
-  2. Standard subsetting by columns or rows match character vectors to the rownames or colnames, so any Elist element with more than zero columns must have non-NULL colnames, and elements with more than zero rows must have non-NULL rownames.
+  2. Standard subsetting by columns or rows match character vectors to the rownames or colnames, so any ExperimentList element with more than zero columns must have non-NULL colnames, and elements with more than zero rows must have non-NULL rownames.
 
-Any data class that provides the following methods can be used as an element of `Elist`. RangedSummarizedExperiment provides the template behavior for `Elist` elements, as follows. These are "template" behavior, but not explicit requirements:
+Any data class that provides the following methods can be used as an element of `ExperimentList`. RangedSummarizedExperiment provides the template behavior for `ExperimentList` elements, as follows. These are "template" behavior, but not explicit requirements:
 
 - `colnames()`, by returning a character vector of sample identifiers
 - `rownames()`, by returning a character vector of feature identifiers, such as for genes, proteins, etc
@@ -114,10 +118,10 @@ Users are able to subset by:
 - `assays`
 
 respectively, within the bracket notation and seperated by commas `,`. 
-When subsetting a `MultiAssayExperiment` via a `numeric` vector, all `rows` and `columns` of each element in the `Elist` will be subset by that vector. `assay`s will be subset appropriately.
-When using a `character` vector, consideration is taken when subsetting a `RangedRaggedAssay` class by `rownames`. The `character`s in the vector will be matched against the `rownames` of the `RangedRaggedAssay` as with all other `Elist` elements. The equivalent operation is performed for `colnames` and `assays` of the `MultiAssayExperiment`.
+When subsetting a `MultiAssayExperiment` via a `numeric` vector, all `rows` and `columns` of each element in the `ExperimentList` will be subset by that vector. `assay`s will be subset appropriately.
+When using a `character` vector, consideration is taken when subsetting a `RangedRaggedAssay` class by `rownames`. The `character`s in the vector will be matched against the `rownames` of the `RangedRaggedAssay` as with all other `ExperimentList` elements. The equivalent operation is performed for `colnames` and `assays` of the `MultiAssayExperiment`.
 Logical vectors will be passed to all dimensions of the `MultiAssayExperiment` (i.e., `rows`, `columns`, `assays`) and recycled as necessary.
-Subsetting with objects of class `list` or `List` decendants will be allowed only if the length of such list is the same as that of the number of experiments in the `Elist`. The order of such lists is not checked and it is up to the user to ensure that the ordering is the same as that of the `MultiAssayExperiment`. Subsetting with `list`s and `List` decendants is only available for `rows` and `columns`.
+Subsetting with objects of class `list` or `List` decendants will be allowed only if the length of such list is the same as that of the number of experiments in the `ExperimentList`. The order of such lists is not checked and it is up to the user to ensure that the ordering is the same as that of the `MultiAssayExperiment`. Subsetting with `list`s and `List` decendants is only available for `rows` and `columns`.
 
 #### Use of `GRanges` object to subset
 
