@@ -48,16 +48,16 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 
 ## Validity
 1. __ExperimentList__
-  1. `ExperimentList` `length` should be the same as the unique length of the `sampleMap` "assayname" column.
-  2. Element names of the `ExperimentList` should be found in the `sampleMap` "assayname" column.
-  3. For each ExperimentList element (say for an element named "assay X"), the colnames of that element must be identical to the sorted character string found in the "assay" column of the sampleMap within the rows where the "assayname" equals the name of that ExperimentList element (in this example, "assay X"). The order does not need to be the same.
+  1. `ExperimentList` `length` should be the same as the unique length of the `sampleMap` "assay" column.
+  2. Element names of the `ExperimentList` should be found in the `sampleMap` "assay" column.
+  3. For each ExperimentList element (say for an element named "assay X"), the colnames of that element must be identical to the sorted character string found in the "colname" column of the sampleMap within the rows where the "assay" equals the name of that ExperimentList element (in this example, "assay X"). The order does not need to be the same.
 
 2. __pData__ 
   1. Ensure that this slot is of class `DataFrame` 
 
 3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `pData` primary (or phenotype) data slot
   1. all names in the `sampleMap` "primary" column must be found in the rownames of the `pData` DataFrame.
-  2. Within rows of `sampleMap` corresponding to a single value in the "assayname" column, there can be no duplicated values in the "assay" column.
+  2. Within rows of `sampleMap` corresponding to a single value in the "assay" column, there can be no duplicated values in the "colname" column.
 
 *Note*. These validity checks only apply when at least an `ExperimentList` slot is provided at `MultiAssayExperiment` object creation.
 
