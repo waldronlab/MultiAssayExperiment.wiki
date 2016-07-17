@@ -61,6 +61,14 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 
 *Note*. These validity checks only apply when at least an `ExperimentList` slot is provided at `MultiAssayExperiment` object creation.
 
+## `updateObject` method and `API` changes
+
+The `updateObject` method attempts to repair previously serialized instances of the `MultiAssayExperiment` so that it conforms with the updated `API`. It is advised to run `updateObject` on old
+instances of the `MultiAssayExperiment` and **reserialize** the object. This should be a one-time operation.
+
+Recent changes to the `API` include changing the name of the workhorse container class from `Elist` to `ExperimentList` with an accessor function named `experiments`.
+Other changes include, renaming and reordering of the `sampleMap` columns from `primary`, `assay`, and `assayname` to `assay` (previously "assayname"), `primary`, and `colname` (previously "assay"), respectively.
+
 <a name="ExperimentList">
 # `ExperimentList` class
 </a>
@@ -123,13 +131,13 @@ When using a `character` vector, consideration is taken when subsetting a `Range
 Logical vectors will be passed to all dimensions of the `MultiAssayExperiment` (i.e., `rows`, `columns`, `assays`) and recycled as necessary.
 Subsetting with objects of class `list` or `List` decendants will be allowed only if the length of such list is the same as that of the number of experiments in the `ExperimentList`. The order of such lists is not checked and it is up to the user to ensure that the ordering is the same as that of the `MultiAssayExperiment`. Subsetting with `list`s and `List` decendants is only available for `rows` and `columns`.
 
+### `drop` argument
+
+The `drop` argument indicates whether to keep assays with zero dimensions (after subsetting) in the `ExperimentList` class object.
+
 #### Use of `GRanges` object to subset
 
 In the instance where the user needs to find overlaps between objects containing genomic ranges (i.e., `RangedRaggedAssay`), the user may introduce a `GRanges` class object to make use of the `findOverlaps` functionality for subsetting. Additional arguments may be passed on to either the `subset` function or inside the bracket `[` notation. See `?getHits` for more details.
-
-### `subset` method function
-
-All operations using the `subset` function are as described above with the only difference in that the user must specify what type of subetting operation is to take place. This can be done by setting the `method` argument to either `rows`, `columns`, or `assays`. When subsetting with a `GRanges` class object, it is understood that `rownames` are of interest.
 
 # Experimental approach to model and plot specifications
 
