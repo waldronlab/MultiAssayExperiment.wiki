@@ -1,0 +1,2 @@
+The ExperimentalDataNews blog brings out the huge value of ExperimentData packages in the Bioconductor ecosystem.  These packages illustrate effectiveness of Bioc data structures in making outputs of influential experiments readily available for reanalysis or extended analysis, and for integration with other experiments.  This page will give a table of contents and
+will include very brief commentary on data structure strategy.
