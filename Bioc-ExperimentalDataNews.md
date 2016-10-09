@@ -2,4 +2,4 @@ The ExperimentalDataNews blog brings out the huge value of [ExperimentData](http
 
 1. [dsQTL](https://github.com/vjcitn/MultiAssayExperiment/wiki/dsQTL) -- illustrates use of RangedSummarizedExperiment for DnaseI hypersensitivity (DHS) scoring on 1.4 million 100bp tiles, and describes how to 1000 genomes genotypes to identify genetic loci associated with DHS.
 
-2. [geuvPack]
+2. [geuvPack](https://github.com/vjcitn/MultiAssayExperiment/wiki/geuvPack) -- a RangedSummarizedExperiment for the FPKM of the first eQTL analysis of the GEUVADIS data (transcriptomics of Coriell cells from various HapMap populations).
