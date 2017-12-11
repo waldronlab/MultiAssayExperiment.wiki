@@ -3,12 +3,22 @@ This document is not currently up to date. See vignettes for the up to date API.
 
 # Executive summary
 
-The `MultiAssayExperiment` class can be used to manage results of diverse assays on a collection of samples.
-Currently the class can handle assays that are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`, `matrix`, `RangedRaggedAssay` (inherited from `GRangesList`), and `RangedVcfStack` (defined in the yriMulti package in bioc-devel).  Create new `MultiAssayExperiment` instances with the eponymous constructor, minimally with the argument `ExperimentList`, potentially also with the arguments `pData` and `sampleMap`.
+The `MultiAssayExperiment` class can be used to manage results of diverse assays
+on a collection of samples. Currently the class can handle assays that are
+organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`,
+`matrix`, `RaggedExperiment` (inherits from `GRangesList`), and `RangedVcfStack`
+(defined in the yriMulti package). Create new `MultiAssayExperiment` instances
+with the eponymous constructor, minimally with the argument `ExperimentList`,
+potentially also with the arguments `pData` and `sampleMap`.
 
-Other data classes can be used in the `MultiAssayExperiment`, as long as they provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the [ExperimentList](#ExperimentList) section for details on requirements for incorporating new data classes.
+Other data classes can be used in the `MultiAssayExperiment`, as long as they
+provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the
+[ExperimentList](#ExperimentList) section for details on requirements for
+incorporating new data classes.
 
-__*Note:*__ For a brief visual summary of classes and methods involved in the package, please enter `API(shiny = TRUE)` after loading the package to invoke the API explorer shiny dashboard
+__*Note:*__ For a brief visual summary of classes and methods involved in the
+package, please enter `API(shiny = TRUE)` after loading the package to invoke
+the API explorer shiny dashboard
 
 # Overview
 
@@ -73,8 +83,12 @@ Recent changes to the `API` include changing the name of the workhorse container
 Other changes include, renaming and reordering of the `sampleMap` columns from `primary`, `assay`, and `assayname` to `assay` (previously "assayname"), `primary`, and `colname` (previously "assay"), respectively.
 
 <a name="ExperimentList">
+
 # `ExperimentList` class
+
 </a>
+
+
 ## Overview
 
 The `ExperimentList` slot and class is the driver for the `MultiAssayExperiment` class as it contains necessary data from experiments and sample identifiers. 
@@ -103,22 +117,33 @@ Any data class that provides the following methods can be used as an element of 
 - `[i, j]`, by returning the restriction of the instance to rows i and columns j
 - `dim()`, by returning integer vector of length two for the number of rows and columns
 
-# `RangedRaggedAssay` class
-## Overview
+# A Note on `RaggedExperiment`
 
-The `RangedRaggedAssay` class is an extension of the `GRangesList` Bioconductor class. It is intended to mainly handle segmented copy number data. The visual element of a `RangedRaggedAssay` class includes a ragged table where columns represent the samples and the rows disjoint ranges. This class allows for such operations as `colnames` and `rownames`. The `assay` acessor will return available experiment metadata columns. 
-
+The `RaggedExperiment` class is an extension of the `GRangesList` Bioconductor
+class. It is intended to handle segmented copy number data. The package aims to
+represent this type of data as a table where columns are samples and rows are
+ranges. Please see the `RaggedExperiment` package for more information.
+ 
 # Optional validity checks for developers
 
 ## `hasAssay` function
 
-The standard `assay` functionality allows the user to obtain a numeric matrix of data.
-The current `hasAssay` function includes a "soft" check that ensures all classes in an existing `MultiAssayExperiment` class object have listed `assay` methods via the `hasMethods` function. For convenience, the argument passed to the `hasAssay` function can either be a `MultiAssayExperiment` or a `list` class object.
+The standard `assay` functionality allows the user to obtain a numeric matrix of
+data.
+The current `hasAssay` function includes a "soft" check that ensures all classes
+in an existing `MultiAssayExperiment` class object have listed `assay` methods
+via the `hasMethods` function. For convenience, the argument passed to the
+`hasAssay` function can either be a `MultiAssayExperiment` or a `list` class
+object.
 
 # Subset methods
 ## Overview 
 
-A couple of methods for subsetting were created for the `MultiAssayExperiment` with a user-friendly interface in mind. Both the bracket notation `[` and `subset` methods are available. Each allows for subsetting via `numeric`, `character`, and `logical` vectors. Additional support for `list` and `List` objects is available. 
+A couple of methods for subsetting were created for the `MultiAssayExperiment`
+with a user-friendly interface in mind. Both the bracket notation `[` and
+`subset` methods are available. Each allows for subsetting via `numeric`,
+`character`, and `logical` vectors. Additional support for `list` and `List`
+objects is available. 
 
 ### Bracket `[` subsetting
 
@@ -154,24 +179,11 @@ fits, and a list of t-statistics for slopes.
 `pwplot(a~b, f1~f2, mae)` will obtain feature `f1` from element `a` of `mae` and `f2` from element `b` of `mae`
 and form the scatterplot of feature values across all samples common to the two assays.
 
-# Coming: `MultiAssayView` class
-
-This is not yet part of the official API, but is here as a placeholder.
-
-## Overview
-
-The `MultiAssayView` class represents an initial step in the subsetting operations of the `MultiAssayExperiment` object. The main purpose of this class is to provide an explicit mechanism for intended and sequential subsetting operations without having to manipulate the full
-`MultiAssayExperiment` object in memory. 
-
-## Structure
-* __query__ - Either a `character` or range-based class 
-* __keeps__ - A `list` representation of matched queries for each assay in the `MultiAssayExperiment`
-* __drops__ - A `list` representation of unmatched queries to be dropped from the `MultiAssayExperiment` object
-* __type__ - An atomic `character` vector indicating the type of subset to be performed
-
 *Revision* 
 
 * __colnames__ 
 * __rownames__
 * __assay__
+
+<p style="text-align: right;"> <a href="#header">back to top</a> </p>
 
