@@ -12,13 +12,13 @@ instances with the eponymous constructor, minimally with the argument
 `ExperimentList`, potentially also with the arguments `colData` and `sampleMap`.
 
 Other data classes can be used in the `MultiAssayExperiment`, as long as they
-provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the
+provide three methods: `dimnames()`, `[i, j]`, and `dim()`. See the
 [ExperimentList](#ExperimentList) section for details on requirements for
 incorporating new data classes.
 
 __*Note:*__ For a brief visual summary of classes and methods involved in the
-package, please enter `API(shiny = TRUE)` after loading the package to invoke
-the API explorer shiny dashboard
+package, please see the
+[MultiAssayShiny](https://github.com/waldronlab/MultiAssayShiny) package.
 
 # Overview
 
