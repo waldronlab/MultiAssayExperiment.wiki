@@ -65,21 +65,25 @@ The following data classes have so far been tested to work as elements of
 1. `matrix`: the most basic class for ID-based datasets, could be used for
 example for gene expression summarized per-gene, microRNA, metabolomics, or
 microbiome data.
-2. `ExpressionSet`: A richer representation for ID-based datasets, could be used
-for the same types of data as `matrix`, but storing additional assay-level
-metadata.
-3. `SummarizedExperiment`: Another rich representation for ID-based matrix-like
-datasets
-4. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning
+2. `SummarizedExperiment`: A richer representation for ID-based datasets, could
+be used for the same types of data as `matrix`, but storing additional
+assay-level metadata.
+3. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning
 that one set of genomic ranges are assayed for multiple samples. Could be used
 for gene expression, methylation, or other data types referring to genomic
 positions.
+4. `ExpressionSet`: Another rich representation for ID-based datasets, supported
+only for legacy reasons as the `SummarizedExperiment` class already provides
+numerous improvements over the `ExpressionSet` structure.
 5. `RaggedExperiment`: For non-rectangular (ragged) ranged-based datasets,
 meaning that a potentially different set of genomic ranges are assayed for each
 sample.  A typical example would be segmented copy number, where segmentation of
 copy number alterations occurs and different genomic locations in each sample.
 6. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack`
 class defined in GenomicFiles package)
+7. `DelayedMatrix`: An on-disk representation of matrix-like objects for large
+datasets. It reduces memory usage and optimizes performance with delayed
+operations. This class is part of the `DelayedArray` package.
 
 **samples** (lowest level). An individual set of measurements performed on a
 single biological unit.  These measurements *must be indexed by character IDs*,
