@@ -179,20 +179,19 @@ separate validity checks and a show method.
   1. For data classes stored in each `ExperimentList` element, ensure that method
 functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
   2. For each `ExperimentList` element, ensure that dimensions of non-zero length
-in each `ExperimentList` element have non-null `rownames` and `colnames`.
+in each `ExperimentList` element have non-null `colnames`.
 
 **Rationale**
 
 1. __ExperimentList__ element requirements
-  1. The requirement of methods `[` (bracket), `colnames`, `rownames`, and `dim`
+  1. The requirement of methods `[` (bracket), `dimnames`, and `dim`
 allow for predictable subsetting operations and metadata acquisition.
   2. Standard subsetting by columns or rows match character vectors to the
 rownames or colnames, so any ExperimentList element with more than zero columns
-must have non-NULL colnames, and elements with more than zero rows must have
-non-NULL rownames.
+must have non-NULL colnames.
 
 Any data class that provides the following methods can be used as an element of
-`ExperimentList`. RangedSummarizedExperiment provides the template behavior for
+`ExperimentList`. `RangedSummarizedExperiment` provides the template behavior for
 `ExperimentList` elements, as follows. These are "template" behavior, but not
 explicit requirements:
 
@@ -209,7 +208,7 @@ class. It is intended to handle segmented copy number data. The package aims to
 represent this type of data as a table where columns are samples and rows are
 ranges. Please see the `RaggedExperiment` package for more information.
  
-# Optional validity checks for developers
+# Optional class checks for developers
 
 ## `hasAssay` function
 
@@ -220,6 +219,14 @@ in an existing `MultiAssayExperiment` class object have listed `assay` methods
 via the `hasMethods` function. For convenience, the argument passed to the
 `hasAssay` function can either be a `MultiAssayExperiment` or a `list` class
 object.
+
+## `hasRowRanges` function
+
+This helper function checks to see whether any elements in the `ExperimentList`
+support the `rowRanges` method. This is important for future expansion of
+methods where operation involve genomic ranges. The requirement for this check
+is that all qualifying objects should return a `GRanges` class after
+applying a `rowRanges` method.
 
 # Subset methods
 ## Overview 
