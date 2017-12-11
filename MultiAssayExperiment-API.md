@@ -22,26 +22,62 @@ package, please see the
 
 # Overview
 
-The most important class exported by this package is the `MultiAssayExperiment` for coordinated representation of multiple experiments on partially overlapping samples, with associated metadata at the level of entire study and the level of "biological unit".  The biological unit may be a patient, plant, yeast strain, etc.  This package is designed around the following hierarchy of information:
+The most important class exported by this package is the `MultiAssayExperiment`
+for coordinated representation of multiple experiments on partially overlapping
+samples, with associated metadata at the level of entire study and the level of
+"biological unit".  The biological unit may be a patient, plant, yeast strain,
+etc.  This package is designed around the following hierarchy of information:
 
-**study** (highest level).  The study can encompass several different types of experiments performed on one set of biological units, for example cancer patients.  A `MultiAssayExperiment` represents a whole study, containing:
+**study** (highest level).  The study can encompass several different types of
+experiments performed on one set of biological units, for example cancer
+patients.  A `MultiAssayExperiment` represents a whole study, containing:
 1. metadata about the study as a whole
 2. metadata about each biological unit: for example, age, grade, stage for cancer patients
 3. results from a set of experiments performed on the biological units
 4. a map for matching data from the experiments back to the corresponding biological units.
 
-**experiment**. A set of assays of a single type performed on some or all of the biological units.  It is permissible that an experiment may be performed only on a subset of the biological units, and may be performed in duplicate on some of the biological units.  For example, an *experiment* could be somatic mutation calls for some or all of the biological units.  
+**experiment**. A set of assays of a single type performed on some or all of the
+biological units.  It is permissible that an experiment may be performed only on
+a subset of the biological units, and may be performed in duplicate on some of
+the biological units.  For example, an *experiment* could be somatic mutation
+calls for some or all of the biological units.  
 
-Data from multiple experiments are stored in a list object called the `ExperimentList`, which provides flexibility for partially overlapping samples (column names) and features (row names), while keeping samples correctly matched to study-level metadata and to other experiments on the same samples.
+Data from multiple experiments are stored in a list object called the
+`ExperimentList`, which provides flexibility for partially overlapping samples
+(column names) and features (row names), while keeping samples correctly matched
+to study-level metadata and to other experiments on the same samples.
 
-Experiments may be *ID-based*, where measurements are indexed identifiers of genes, microRNA, proteins, microbes, etc.  Alternatively, experiments may be *range-based*, where measurements correspond to genomic ranges that can be represented as `GRanges` objects, such as gene expression or copy number.  Note that for ID-based experiments, there is no requirement that the same IDs be present for different experiments.  For range-based experiments, there is also no requirement that the same ranges be present for different experiments; furthermore, it is possible for different samples within an experiment to be represented by different ranges.  Note however that even ranged-based features must be named, so that genomic features can be referred to by character IDs.  The following data classes have so far been tested to work as elements of `ExperimentList`:
+Experiments may be *ID-based*, where measurements are indexed identifiers of
+genes, microRNA, proteins, microbes, etc.  Alternatively, experiments may be
+*range-based*, where measurements correspond to genomic ranges that can be
+represented as `GRanges` objects, such as gene expression or copy number.  Note
+that for ID-based experiments, there is no requirement that the same IDs be
+present for different experiments.  For range-based experiments, there is also
+no requirement that the same ranges be present for different experiments;
+furthermore, it is possible for different samples within an experiment to be
+represented by different ranges.  Note however that even ranged-based features
+must be named, so that genomic features can be referred to by character IDs. 
+The following data classes have so far been tested to work as elements of
+`ExperimentList`:
 
-1. `matrix`: the most basic class for ID-based datasets, could be used for example for gene expression summarized per-gene, microRNA, metabolomics, or microbiome data.
-2. `ExpressionSet`: A richer representation for ID-based datasets, could be used for the same types of data as `matrix`, but storing additional assay-level metadata.
-3. `SummarizedExperiment`: Another rich representation for ID-based matrix-like datasets
-4. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning that one set of genomic ranges are assayed for multiple samples. Could be used for gene expression, methylation, or other data types referring to genomic positions.
-5. `RaggedRangedAssay`: For non-rectangular (ragged) ranged-based datasets, meaning that a potentially different set of genomic ranges are assayed for each sample.  A typical example would be segmented copy number, where segmentation of copy number alterations occurs and different genomic locations in each sample.
-6. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack` class defined in GenomicFiles package)
+1. `matrix`: the most basic class for ID-based datasets, could be used for
+example for gene expression summarized per-gene, microRNA, metabolomics, or
+microbiome data.
+2. `ExpressionSet`: A richer representation for ID-based datasets, could be used
+for the same types of data as `matrix`, but storing additional assay-level
+metadata.
+3. `SummarizedExperiment`: Another rich representation for ID-based matrix-like
+datasets
+4. `RangedSummarizedExperiment`: For rectangular range-based datasets, meaning
+that one set of genomic ranges are assayed for multiple samples. Could be used
+for gene expression, methylation, or other data types referring to genomic
+positions.
+5. `RaggedExperiment`: For non-rectangular (ragged) ranged-based datasets,
+meaning that a potentially different set of genomic ranges are assayed for each
+sample.  A typical example would be segmented copy number, where segmentation of
+copy number alterations occurs and different genomic locations in each sample.
+6. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack`
+class defined in GenomicFiles package)
 
 **samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements *must be indexed by character IDs*, however datasets may be ID-based (such as matrix or ExpressionSet) or range-based (such as RangedSummarizedExperiment).  In the experimental datasets, columns refer to samples, and rows refer to genomic features that are represented by IDs or ranges.
 
