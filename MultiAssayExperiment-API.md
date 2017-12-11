@@ -7,9 +7,9 @@ The `MultiAssayExperiment` class can be used to manage results of diverse assays
 on a collection of samples. Currently the class can handle assays that are
 organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`,
 `matrix`, `RaggedExperiment` (inherits from `GRangesList`), and `RangedVcfStack`
-(defined in the yriMulti package). Create new `MultiAssayExperiment` instances
-with the eponymous constructor, minimally with the argument `ExperimentList`,
-potentially also with the arguments `pData` and `sampleMap`.
+(defined in the `GenomicFiles` package). Create new `MultiAssayExperiment`
+instances with the eponymous constructor, minimally with the argument
+`ExperimentList`, potentially also with the arguments `colData` and `sampleMap`.
 
 Other data classes can be used in the `MultiAssayExperiment`, as long as they
 provide four methods: `colnames()`, `rownames()`, `[i, j]`, and `dim()`. See the
@@ -54,7 +54,7 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
 * __ExperimentList__ - slot of class `ExperimentList` containing data for each experiment/assay
     * contains "SimpleList" class from __S4Vectors__
     * access using "experiments"
-* __pData__ - slot of class `DataFrame` describing the clinical data available across all experiments
+* __colData__ - slot of class `DataFrame` describing the clinical data available across all experiments
 * __sampleMap__ - slot of class `DataFrame` of translatable identifiers of samples and participants
 * __metadata__ - slot of any class providing additional information about the `MultiAssayExperiment` object
 * __drops__ - slot of class `list` to keep a log of all residuals from subset operations
@@ -65,11 +65,11 @@ The `MultiAssayExperiment` class is the main representation of multiple experime
   2. Element names of the `ExperimentList` should be found in the `sampleMap` "assay" column.
   3. For each ExperimentList element (say for an element named "assay X"), the colnames of that element must be identical to the sorted character string found in the "colname" column of the sampleMap within the rows where the "assay" equals the name of that ExperimentList element (in this example, "assay X"). The order does not need to be the same.
 
-2. __pData__ 
+2. __colData__ 
   1. Ensure that this slot is of class `DataFrame` 
 
-3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `pData` primary (or phenotype) data slot
-  1. all names in the `sampleMap` "primary" column must be found in the rownames of the `pData` DataFrame.
+3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `colData` primary (or phenotype) data slot
+  1. all names in the `sampleMap` "primary" column must be found in the rownames of the `colData` DataFrame.
   2. Within rows of `sampleMap` corresponding to a single value in the "assay" column, there can be no duplicated values in the "colname" column.
 
 *Note*. These validity checks only apply when at least an `ExperimentList` slot is provided at `MultiAssayExperiment` object creation.
@@ -185,5 +185,5 @@ and form the scatterplot of feature values across all samples common to the two 
 * __rownames__
 * __assay__
 
-<p style="text-align: right;"> <a href="#header">back to top</a> </p>
+<p style="text-align: right;"> <a href="#executive-summary">back to top</a> </p>
 
