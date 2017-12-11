@@ -80,16 +80,16 @@ meaning that a potentially different set of genomic ranges are assayed for each
 sample.  A typical example would be segmented copy number, where segmentation of
 copy number alterations occurs and different genomic locations in each sample.
 6. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack`
-class defined in GenomicFiles package)
+class defined in the `GenomicFiles` package)
 7. `DelayedMatrix`: An on-disk representation of matrix-like objects for large
 datasets. It reduces memory usage and optimizes performance with delayed
 operations. This class is part of the `DelayedArray` package.
 
 **samples** (lowest level). An individual set of measurements performed on a
 single biological unit.  These measurements *must be indexed by character IDs*,
-however datasets may be ID-based (such as matrix or ExpressionSet) or
-range-based (such as RangedSummarizedExperiment).  In the experimental datasets,
-columns refer to samples, and rows refer to genomic features that are
+however datasets may be ID-based (such as `matrix` or `SummarizedExperiment`) or
+range-based (such as `RangedSummarizedExperiment`).  In the experimental
+datasets, columns refer to samples, and rows refer to genomic features that are
 represented by IDs or ranges.
 
 # `MultiAssayExperiment` class
