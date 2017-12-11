@@ -32,9 +32,11 @@ etc.  This package is designed around the following hierarchy of information:
 experiments performed on one set of biological units, for example cancer
 patients.  A `MultiAssayExperiment` represents a whole study, containing:
 1. metadata about the study as a whole
-2. metadata about each biological unit: for example, age, grade, stage for cancer patients
+2. metadata about each biological unit: for example, age, grade, stage for
+cancer patients
 3. results from a set of experiments performed on the biological units
-4. a map for matching data from the experiments back to the corresponding biological units.
+4. a map for matching data from the experiments back to the corresponding
+biological units.
 
 **experiment**. A set of assays of a single type performed on some or all of the
 biological units.  It is permissible that an experiment may be performed only on
@@ -79,44 +81,73 @@ copy number alterations occurs and different genomic locations in each sample.
 6. `RangedVcfStack`: For VCF archives broken up by chromosome (see `VcfStack`
 class defined in GenomicFiles package)
 
-**samples** (lowest level). An individual set of measurements performed on a single biological unit.  These measurements *must be indexed by character IDs*, however datasets may be ID-based (such as matrix or ExpressionSet) or range-based (such as RangedSummarizedExperiment).  In the experimental datasets, columns refer to samples, and rows refer to genomic features that are represented by IDs or ranges.
+**samples** (lowest level). An individual set of measurements performed on a
+single biological unit.  These measurements *must be indexed by character IDs*,
+however datasets may be ID-based (such as matrix or ExpressionSet) or
+range-based (such as RangedSummarizedExperiment).  In the experimental datasets,
+columns refer to samples, and rows refer to genomic features that are
+represented by IDs or ranges.
 
 # `MultiAssayExperiment` class
 ## Overview
 
-The `MultiAssayExperiment` class is the main representation of multiple experiment data. It contains all information required to subset and match sample identifiers with clinical records. 
+The `MultiAssayExperiment` class is the main representation of multiple
+experiment data. It contains all information required to subset and match sample
+identifiers with clinical records. 
 
 ## Structure
-* __ExperimentList__ - slot of class `ExperimentList` containing data for each experiment/assay
+* __ExperimentList__ - slot of class `ExperimentList` containing data for each
+experiment/assay
     * contains "SimpleList" class from __S4Vectors__
     * access using "experiments"
-* __colData__ - slot of class `DataFrame` describing the clinical data available across all experiments
-* __sampleMap__ - slot of class `DataFrame` of translatable identifiers of samples and participants
-* __metadata__ - slot of any class providing additional information about the `MultiAssayExperiment` object
-* __drops__ - slot of class `list` to keep a log of all residuals from subset operations
+* __colData__ - slot of class `DataFrame` describing the clinical data available
+across all experiments
+* __sampleMap__ - slot of class `DataFrame` of translatable identifiers of
+samples and participants
+* __metadata__ - slot of any class providing additional information about the
+`MultiAssayExperiment` object
+* __drops__ - slot of class `list` to keep a log of all residuals from subset
+operations
 
 ## Validity
 1. __ExperimentList__
-  1. `ExperimentList` `length` should be the same as the unique length of the `sampleMap` "assay" column.
-  2. Element names of the `ExperimentList` should be found in the `sampleMap` "assay" column.
-  3. For each ExperimentList element (say for an element named "assay X"), the colnames of that element must be identical to the sorted character string found in the "colname" column of the sampleMap within the rows where the "assay" equals the name of that ExperimentList element (in this example, "assay X"). The order does not need to be the same.
+  1. `ExperimentList` `length` should be the same as the unique length of the
+`sampleMap` "assay" column.
+  2. Element names of the `ExperimentList` should be found in the `sampleMap`
+"assay" column.
+  3. For each ExperimentList element (say for an element named "assay X"), the
+colnames of that element must be identical to the sorted character string found
+in the "colname" column of the sampleMap within the rows where the "assay"
+equals the name of that ExperimentList element (in this example, "assay X"). The
+order does not need to be the same.
 
 2. __colData__ 
   1. Ensure that this slot is of class `DataFrame` 
 
-3. __sampleMap__ - validity checks include checks for consistency between the `sampleMap` and the `colData` primary (or phenotype) data slot
-  1. all names in the `sampleMap` "primary" column must be found in the rownames of the `colData` DataFrame.
-  2. Within rows of `sampleMap` corresponding to a single value in the "assay" column, there can be no duplicated values in the "colname" column.
+3. __sampleMap__ - validity checks include checks for consistency between the
+`sampleMap` and the `colData` primary (or phenotype) data slot
+  1. all names in the `sampleMap` "primary" column must be found in the rownames
+of the `colData` DataFrame.
+  2. Within rows of `sampleMap` corresponding to a single value in the "assay"
+column, there can be no duplicated values in the "colname" column.
 
-*Note*. These validity checks only apply when at least an `ExperimentList` slot is provided at `MultiAssayExperiment` object creation.
+*Note*. These validity checks only apply when at least an `ExperimentList` slot
+is provided at `MultiAssayExperiment` object creation.
 
 ## `updateObject` method and `API` changes
 
-The `updateObject` method attempts to repair previously serialized instances of the `MultiAssayExperiment` so that it conforms with the updated `API`. It is advised to run `updateObject` on old
-instances of the `MultiAssayExperiment` and **reserialize** the object. This should be a one-time operation.
+The `updateObject` method attempts to repair previously serialized instances of
+the `MultiAssayExperiment` so that it conforms with the updated `API`. It is
+advised to run `updateObject` on old
+instances of the `MultiAssayExperiment` and **reserialize** the object. This
+should be a one-time operation.
 
-Recent changes to the `API` include changing the name of the workhorse container class from `Elist` to `ExperimentList` with an accessor function named `experiments`.
-Other changes include, renaming and reordering of the `sampleMap` columns from `primary`, `assay`, and `assayname` to `assay` (previously "assayname"), `primary`, and `colname` (previously "assay"), respectively.
+Recent changes to the `API` include changing the name of the workhorse container
+class from `Elist` to `ExperimentList` with an accessor function named
+`experiments`.
+Other changes include, renaming and reordering of the `sampleMap` columns from
+`primary`, `assay`, and `assayname` to `assay` (previously "assayname"),
+`primary`, and `colname` (previously "assay"), respectively.
 
 <a name="ExperimentList">
 
@@ -127,31 +158,45 @@ Other changes include, renaming and reordering of the `sampleMap` columns from `
 
 ## Overview
 
-The `ExperimentList` slot and class is the driver for the `MultiAssayExperiment` class as it contains necessary data from experiments and sample identifiers. 
-The purpose of the `ExperimentList` is to store results from a set of experiments, as a `SimpleList`. Each element in the ExperimentList represents an experiment performed. All ExperimentList elements should be named. 
+The `ExperimentList` slot and class is the driver for the `MultiAssayExperiment`
+class as it contains necessary data from experiments and sample identifiers. 
+The purpose of the `ExperimentList` is to store results from a set of
+experiments, as a `SimpleList`. Each element in the ExperimentList represents an
+experiment performed. All ExperimentList elements should be named. 
 
 ## Structure
 
-* __ExperimentList__ - inherits from `SimpleList` with no additions. Contains separate validity checks and a show method.
+* __ExperimentList__ - inherits from `SimpleList` with no additions. Contains
+separate validity checks and a show method.
 
 ## Validity
 
 1. __ExperimentList__ elements
-  1. For data classes stored in each `ExperimentList` element, ensure that method functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
-  2. For each `ExperimentList` element, ensure that dimensions of non-zero length in each `ExperimentList` element have non-null `rownames` and `colnames`.
+  1. For data classes stored in each `ExperimentList` element, ensure that method
+functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
+  2. For each `ExperimentList` element, ensure that dimensions of non-zero length
+in each `ExperimentList` element have non-null `rownames` and `colnames`.
 
 **Rationale**
 
 1. __ExperimentList__ element requirements
-  1. The requirement of methods `[` (bracket), `colnames`, `rownames`, and `dim` allow for predictable subsetting operations and metadata acquisition.
-  2. Standard subsetting by columns or rows match character vectors to the rownames or colnames, so any ExperimentList element with more than zero columns must have non-NULL colnames, and elements with more than zero rows must have non-NULL rownames.
+  1. The requirement of methods `[` (bracket), `colnames`, `rownames`, and `dim`
+allow for predictable subsetting operations and metadata acquisition.
+  2. Standard subsetting by columns or rows match character vectors to the
+rownames or colnames, so any ExperimentList element with more than zero columns
+must have non-NULL colnames, and elements with more than zero rows must have
+non-NULL rownames.
 
-Any data class that provides the following methods can be used as an element of `ExperimentList`. RangedSummarizedExperiment provides the template behavior for `ExperimentList` elements, as follows. These are "template" behavior, but not explicit requirements:
+Any data class that provides the following methods can be used as an element of
+`ExperimentList`. RangedSummarizedExperiment provides the template behavior for
+`ExperimentList` elements, as follows. These are "template" behavior, but not
+explicit requirements:
 
-- `colnames()`, by returning a character vector of sample identifiers
-- `rownames()`, by returning a character vector of feature identifiers, such as for genes, proteins, etc
+- `dimnames()`, by returning a list of character vectors for sample and feature
+identifiers (genes, proteins, etc.)
 - `[i, j]`, by returning the restriction of the instance to rows i and columns j
-- `dim()`, by returning integer vector of length two for the number of rows and columns
+- `dim()`, by returning integer vector of length two for the number of rows and
+columns
 
 # A Note on `RaggedExperiment`
 
