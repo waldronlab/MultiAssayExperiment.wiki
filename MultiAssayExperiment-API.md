@@ -246,10 +246,19 @@ Users are able to subset by:
 - `assays`
 
 respectively, within the bracket notation and seperated by commas `,`. 
-When subsetting a `MultiAssayExperiment` via a `numeric` vector, all `rows` and `columns` of each element in the `ExperimentList` will be subset by that vector. `assay`s will be subset appropriately.
-When using a `character` vector, consideration is taken when subsetting a `RangedRaggedAssay` class by `rownames`. The `character`s in the vector will be matched against the `rownames` of the `RangedRaggedAssay` as with all other `ExperimentList` elements. The equivalent operation is performed for `colnames` and `assays` of the `MultiAssayExperiment`.
-Logical vectors will be passed to all dimensions of the `MultiAssayExperiment` (i.e., `rows`, `columns`, `assays`) and recycled as necessary.
-Subsetting with objects of class `list` or `List` decendants will be allowed only if the length of such list is the same as that of the number of experiments in the `ExperimentList`. The order of such lists is not checked and it is up to the user to ensure that the ordering is the same as that of the `MultiAssayExperiment`. Subsetting with `list`s and `List` decendants is only available for `rows` and `columns`.
+When subsetting a `MultiAssayExperiment` via a `numeric` vector, all `rows` and
+`columns` of each element in the `ExperimentList` will be subset by that vector.
+When subsetting by a `character` vector, the vector will be
+matched against either the `rownames`, `colnames` or `assays` of the
+`MultiAssayExperiment`. Logical vectors can be passed to all dimensions of the
+`MultiAssayExperiment` (i.e., `rows`, `columns`, `assays`) and recycled if
+necessary, following standard R language practice.
+
+Subsetting with list-like and List-like objects is allowed as long as element
+names in said lists match the experiment names in the
+`MultiAssayExperiment`/`ExperimentList`. Subsetting with `list` and `List`
+is only available for `rows` and `columns`. Subsetting `assay`s follows the
+list-like methods closely.
 
 ### `drop` argument
 
@@ -257,7 +266,7 @@ The `drop` argument indicates whether to keep assays with zero dimensions (after
 
 #### Use of `GRanges` object to subset
 
-In the instance where the user needs to find overlaps between objects containing genomic ranges (i.e., `RangedRaggedAssay`), the user may introduce a `GRanges` class object to make use of the `findOverlaps` functionality for subsetting. Additional arguments may be passed on to either the `subset` function or inside the bracket `[` notation. See `?getHits` for more details.
+In the instance where the user needs to find overlaps between objects containing genomic ranges (i.e., `RaggedExperiment`), the user may introduce a `GRanges` class object to make use of the `findOverlaps` functionality for subsetting. Additional arguments may be passed on to either the `subset` function or inside the bracket `[` notation. See `?getHits` for more details.
 
 # Experimental approach to model and plot specifications
 
