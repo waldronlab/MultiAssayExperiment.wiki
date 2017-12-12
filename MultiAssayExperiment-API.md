@@ -39,7 +39,7 @@ biological units.
 biological units.  It is permissible that an experiment may be performed only on
 a subset of the biological units, and may be performed in duplicate on some of
 the biological units.  For example, an *experiment* could be somatic mutation
-calls for some or all of the biological units.  
+calls for some or all of the biological units.
 
 Data from multiple experiments are stored in a list object called the
 `ExperimentList`, which provides flexibility for partially overlapping samples
@@ -55,7 +55,7 @@ present for different experiments.  For range-based experiments, there is also
 no requirement that the same ranges be present for different experiments;
 furthermore, it is possible for different samples within an experiment to be
 represented by different ranges.  Note however that even ranged-based features
-must be named, so that genomic features can be referred to by character IDs. 
+must be named, so that genomic features can be referred to by character IDs.
 The following data classes have so far been tested to work as elements of
 `ExperimentList`:
 
@@ -94,7 +94,7 @@ represented by IDs or ranges.
 
 The `MultiAssayExperiment` class is the main representation of multiple
 experiment data. It contains all information required to subset and match sample
-identifiers with clinical records. 
+identifiers with clinical records.
 
 ## Structure
 * __ExperimentList__ - slot of class `ExperimentList` containing data for each
@@ -111,7 +111,7 @@ samples and participants
 operations
 
 ## Validity
-1. __ExperimentList__
+* __ExperimentList__
 
   1. `ExperimentList` `length` should be the same as the unique length of the
 `sampleMap` "assay" column.
@@ -123,11 +123,11 @@ in the "colname" column of the sampleMap within the rows where the "assay"
 equals the name of that ExperimentList element (in this example, "assay X"). The
 order does not need to be the same.
 
-2. __colData__ 
+* __colData__
 
-  1. Ensure that this slot is of class `DataFrame` 
+  1. Ensure that this slot is of class `DataFrame`
 
-3. __sampleMap__ - validity checks include checks for consistency between the
+* __sampleMap__ - validity checks include checks for consistency between the
 `sampleMap` and the `colData` primary (or phenotype) data slot
 
   1. all names in the `sampleMap` "primary" column must be found in the rownames
@@ -165,10 +165,10 @@ Other changes include, renaming and reordering of the `sampleMap` columns from
 ## Overview
 
 The `ExperimentList` slot and class is the driver for the `MultiAssayExperiment`
-class as it contains necessary data from experiments and sample identifiers. 
+class as it contains necessary data from experiments and sample identifiers.
 The purpose of the `ExperimentList` is to store results from a set of
 experiments, as a `SimpleList`. Each element in the ExperimentList represents an
-experiment performed. All ExperimentList elements should be named. 
+experiment performed. All ExperimentList elements should be named.
 
 ## Structure
 
@@ -177,7 +177,7 @@ separate validity checks and a show method.
 
 ## Validity
 
-1. __ExperimentList__ elements
+* __ExperimentList__ elements
   1. For data classes stored in each `ExperimentList` element, ensure that method
 functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
   2. For each `ExperimentList` element, ensure that dimensions of non-zero length
@@ -185,7 +185,7 @@ in each `ExperimentList` element have non-null `colnames`.
 
 **Rationale**
 
-1. __ExperimentList__ element requirements
+* __ExperimentList__ element requirements
   1. The requirement of methods `[` (bracket), `dimnames`, and `dim`
 allow for predictable subsetting operations and metadata acquisition.
   2. Standard subsetting by columns or rows match character vectors to the
@@ -211,7 +211,7 @@ The `RaggedExperiment` class is an extension of the `GRangesList` Bioconductor
 class. It is intended to handle segmented copy number data. The package aims to
 represent this type of data as a table where columns are samples and rows are
 ranges. Please see the `RaggedExperiment` package for more information.
- 
+
 # Optional class checks for developers
 
 ## `hasAssay` function
@@ -236,13 +236,13 @@ is that all qualifying objects should return a `GRanges` class from a
 
 # Subset methods
 
-## Overview 
+## Overview
 
 A couple of methods for subsetting were created for the `MultiAssayExperiment`
 with a user-friendly interface in mind. Both the bracket notation `[` and
 `subset` methods are available. Each allows for subsetting via `numeric`,
 `character`, and `logical` vectors. Additional support for `list` and `List`
-objects is available. 
+objects is available.
 
 ### Bracket `[` subsetting
 
@@ -252,7 +252,7 @@ Users are able to subset by:
 - `columns`
 - `assays`
 
-respectively, within the bracket notation and seperated by commas `,`. 
+respectively, within the bracket notation and seperated by commas `,`.
 When subsetting a `MultiAssayExperiment` via a `numeric` vector, all `rows` and
 `columns` of each element in the `ExperimentList` will be subset by that vector.
 When subsetting by a `character` vector, the vector will be
