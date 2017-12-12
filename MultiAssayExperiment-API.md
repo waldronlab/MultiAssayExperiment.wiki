@@ -179,7 +179,7 @@ separate validity checks and a show method.
 
 * __ExperimentList__ elements
   1. For data classes stored in each `ExperimentList` element, ensure that method
-functions `[` (bracket), `colnames`, `rownames`, and `dim` are possible.
+functions `[` (bracket), `dimnames`, and `dim` are possible.
   2. For each `ExperimentList` element, ensure that dimensions of non-zero length
 in each `ExperimentList` element have non-null `colnames`.
 
@@ -188,8 +188,8 @@ in each `ExperimentList` element have non-null `colnames`.
 * __ExperimentList__ element requirements
   1. The requirement of methods `[` (bracket), `dimnames`, and `dim`
 allow for predictable subsetting operations and metadata acquisition.
-  2. Standard subsetting by columns or rows match character vectors to the
-rownames or colnames, so any ExperimentList element with more than zero columns
+  2. Standard subsetting by columns match character vectors to the
+colnames, so any ExperimentList element with more than zero columns
 must have non-NULL colnames.
 
 Any data class that provides the following methods can be used as an element of
