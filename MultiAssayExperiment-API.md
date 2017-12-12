@@ -229,6 +229,7 @@ is that all qualifying objects should return a `GRanges` class after
 applying a `rowRanges` method.
 
 # Subset methods
+
 ## Overview 
 
 A couple of methods for subsetting were created for the `MultiAssayExperiment`
@@ -254,37 +255,35 @@ matched against either the `rownames`, `colnames` or `assays` of the
 `MultiAssayExperiment` (i.e., `rows`, `columns`, `assays`) and recycled if
 necessary, following standard R language practice.
 
+#### with `list`/`List` objects
+
 Subsetting with list-like and List-like objects is allowed as long as element
 names in said lists match the experiment names in the
 `MultiAssayExperiment`/`ExperimentList`. Subsetting with `list` and `List`
 is only available for `rows` and `columns`. Subsetting `assay`s follows the
 list-like methods closely.
 
-### `drop` argument
+Examples of `List` classes include but are not limited to:
 
-The `drop` argument indicates whether to keep assays with zero dimensions (after subsetting) in the `ExperimentList` class object.
+- `CharacterList`
+- `LogicalList`
+- `IntegerList`
+- `SimpleList`
+
+These classes can be found in the `IRanges` package.
 
 #### Use of `GRanges` object to subset
 
-In the instance where the user needs to find overlaps between objects containing genomic ranges (i.e., `RaggedExperiment`), the user may introduce a `GRanges` class object to make use of the `findOverlaps` functionality for subsetting. Additional arguments may be passed on to either the `subset` function or inside the bracket `[` notation. See `?getHits` for more details.
+The subsetting of experiments with genomic ranges is possible when a `GRanges`
+object is introduced to the subsetting operation. Example classes that contain
+genomic ranges and support the current API are: 1) `RangedSummarizedExperiment`
+2) `RaggedExperiment`. Additional arguments may be passed on to either the
+`subsetByRow` function or to the bracket `[` funnction notation.
 
-# Experimental approach to model and plot specifications
+### `drop` argument
 
-Given a `MultiAssayExperiment` instance with elements named 'a', 'b', we propose that formulae
-can refer to the element names to select assays.  The `allLM_pw` function operates on four basic
-inputs: a formula, a MultiAssayExperiment instance, and two optional transformation functions.
-`mylms = allLM_pw(a~b, mae)` will compute all pairwise regressions of features in element `a` of `mae`
-on features in element `b` of `mae`.  The result is a list with two components: the list of all `lm()`
-fits, and a list of t-statistics for slopes.
-
-`pwplot(a~b, f1~f2, mae)` will obtain feature `f1` from element `a` of `mae` and `f2` from element `b` of `mae`
-and form the scatterplot of feature values across all samples common to the two assays.
-
-*Revision* 
-
-* __colnames__ 
-* __rownames__
-* __assay__
+The `drop` argument indicates whether to keep assays with zero dimensions (after
+subsetting) in the `ExperimentList` class object.
 
 <p style="text-align: right;"> <a href="#executive-summary">back to top</a> </p>
 
