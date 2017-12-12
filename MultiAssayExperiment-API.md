@@ -115,6 +115,7 @@ operations
 
 ## Validity
 1. __ExperimentList__
+
   1. `ExperimentList` `length` should be the same as the unique length of the
 `sampleMap` "assay" column.
   2. Element names of the `ExperimentList` should be found in the `sampleMap`
@@ -126,10 +127,12 @@ equals the name of that ExperimentList element (in this example, "assay X"). The
 order does not need to be the same.
 
 2. __colData__ 
+
   1. Ensure that this slot is of class `DataFrame` 
 
 3. __sampleMap__ - validity checks include checks for consistency between the
 `sampleMap` and the `colData` primary (or phenotype) data slot
+
   1. all names in the `sampleMap` "primary" column must be found in the rownames
 of the `colData` DataFrame.
   2. Within rows of `sampleMap` corresponding to a single value in the "assay"
@@ -201,6 +204,8 @@ identifiers (genes, proteins, etc.)
 - `dim()`, by returning integer vector of length two for the number of rows and
 columns
 
+<p style="text-align: right;"> <a href="#executive-summary">back to top</a> </p>
+
 # A Note on `RaggedExperiment`
 
 The `RaggedExperiment` class is an extension of the `GRangesList` Bioconductor
@@ -227,6 +232,8 @@ support the `rowRanges` method. This is important for future expansion of
 methods where operation involve genomic ranges. The requirement for this check
 is that all qualifying objects should return a `GRanges` class after
 applying a `rowRanges` method.
+
+<p style="text-align: right;"> <a href="#executive-summary">back to top</a> </p>
 
 # Subset methods
 
