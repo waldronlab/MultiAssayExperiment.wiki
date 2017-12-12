@@ -228,9 +228,9 @@ object.
 
 This helper function checks to see whether any elements in the `ExperimentList`
 support the `rowRanges` method. This is important for future expansion of
-methods where operation involve genomic ranges. The requirement for this check
-is that all qualifying objects should return a `GRanges` class after
-applying a `rowRanges` method.
+methods where operations involve genomic ranges. The requirement for this check
+is that all qualifying objects should return a `GRanges` class from a
+`rowRanges` method.
 
 <p style="text-align: right;"> <a href="#executive-summary">back to top</a> </p>
 
@@ -261,20 +261,21 @@ matched against either the `rownames`, `colnames` or `assays` of the
 `MultiAssayExperiment` (i.e., `rows`, `columns`, `assays`) and recycled if
 necessary, following standard R language practice.
 
+Subsetting `assay`s follows the list-like methods closely.
+
 #### with `list`/`List` objects
 
 Subsetting with list-like and List-like objects is allowed as long as element
 names in said lists match the experiment names in the
 `MultiAssayExperiment`/`ExperimentList`. Subsetting with `list` and `List`
-is only available for `rows` and `columns`. Subsetting `assay`s follows the
-list-like methods closely.
+is only available for `rows` and `columns`.
 
 Examples of `List` classes include but are not limited to:
 
 - `CharacterList`
 - `LogicalList`
 - `IntegerList`
-- `SimpleList`
+- `SimpleList` (in `S4Vectors`)
 
 These classes can be found in the `IRanges` package.
 
