@@ -1,6 +1,3 @@
-# Warning
-This document is not currently up to date. See vignettes for the up to date API.
-
 # Executive summary
 
 The `MultiAssayExperiment` class can be used to manage results of diverse assays
