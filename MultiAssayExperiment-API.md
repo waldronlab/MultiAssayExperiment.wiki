@@ -141,6 +141,8 @@ column, there can be no duplicated values in the "colname" column.
 *Note*. These validity checks only apply when at least an `ExperimentList` slot
 is provided at `MultiAssayExperiment` object creation.
 
+<p style="text-align: right;"> <a href="#executive-summary">back to top</a> </p>
+
 ## `updateObject` method and `API` changes
 
 The `updateObject` method attempts to repair previously serialized instances of
