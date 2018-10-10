@@ -17,6 +17,9 @@ __*Note:*__ For a brief visual summary of classes and methods involved in the
 package, please see the
 [MultiAssayShiny](https://github.com/waldronlab/MultiAssayShiny) package.
 
+__*Note:*__ For an essential overview of the methods from a user perspective, 
+please see the [MultiAssayExperiment cheat sheet](https://github.com/waldronlab/MultiAssayExperiment/blob/master/vignettes/MultiAssayExperiment_cheatsheet.pdf)
+
 # Overview
 
 The most important class exported by this package is the `MultiAssayExperiment`
