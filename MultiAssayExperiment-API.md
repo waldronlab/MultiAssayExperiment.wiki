@@ -1,12 +1,13 @@
 # Executive summary
 
-The `MultiAssayExperiment` class can be used to manage results of diverse assays
-on a collection of samples. Currently the class can handle assays that are
-organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`,
-`matrix`, `RaggedExperiment` (inherits from `GRangesList`), and `RangedVcfStack`
-(defined in the `GenomicFiles` package). Create new `MultiAssayExperiment`
-instances with the eponymous constructor, minimally with the argument
-`ExperimentList`, potentially also with the arguments `colData` and `sampleMap`.
+The `MultiAssayExperiment` class can be used to manage results of diverse
+assays on a collection of samples. Currently the class can handle assays that
+are organized as instances of `RangedSummarizedExperiment`, `ExpressionSet`
+(legacy), `matrix`, `RaggedExperiment` (inherits from `GRangesList`), and
+`RangedVcfStack` (defined in the `GenomicFiles` package). Create new
+`MultiAssayExperiment` instances with the eponymous constructor, minimally with
+the argument `ExperimentList`, potentially also with the arguments `colData`
+and `sampleMap`.
 
 Other data classes can be used in the `MultiAssayExperiment`, as long as they
 provide three methods: `dimnames()`, `[i, j]`, and `dim()`. See the
@@ -17,7 +18,7 @@ __*Note:*__ For a brief visual summary of classes and methods involved in the
 package, please see the
 [MultiAssayShiny](https://github.com/waldronlab/MultiAssayShiny) package.
 
-__*Note:*__ For an essential overview of the methods from a user perspective, 
+__*Note:*__ For an essential overview of the methods from a user perspective,
 please see the [MultiAssayExperiment cheat sheet](https://github.com/waldronlab/MultiAssayExperiment/blob/master/vignettes/MultiAssayExperiment_cheatsheet.pdf)
 
 # Overview
@@ -167,11 +168,12 @@ Other changes include, renaming and reordering of the `sampleMap` columns from
 
 ## Overview
 
-The `ExperimentList` slot and class is the driver for the `MultiAssayExperiment`
-class as it contains necessary data from experiments and sample identifiers.
-The purpose of the `ExperimentList` is to store results from a set of
-experiments, as a `SimpleList`. Each element in the ExperimentList represents an
-experiment performed. All ExperimentList elements should be named.
+The `ExperimentList` slot and class is the driver for the
+`MultiAssayExperiment` class as it contains necessary data from experiments and
+sample identifiers.  The purpose of the `ExperimentList` is to store results
+from a set of experiments, as a `SimpleList`. Each element in the
+ExperimentList represents an experiment performed. All ExperimentList elements
+should be named.
 
 ## Structure
 
@@ -181,10 +183,12 @@ separate validity checks and a show method.
 ## Validity
 
 * __ExperimentList__ elements
-  1. For data classes stored in each `ExperimentList` element, ensure that method
-functions `[` (bracket), `dimnames`, and `dim` are possible.
-  2. For each `ExperimentList` element, ensure that dimensions of non-zero length
-in each `ExperimentList` element have non-null `colnames`.
+  1. For data classes stored in each `ExperimentList` element, ensure that
+method functions `[` (bracket), `dimnames`, and `dim` are possible.
+  2. For each `ExperimentList` element, ensure that dimensions of non-zero
+length in each `ExperimentList` element have non-null `colnames`.
+  3. Ensure `ExperimentList` elements are appropriate for the API warn when
+`DataFrame` or `data.frame` present
 
 **Rationale**
 
@@ -194,15 +198,19 @@ allow for predictable subsetting operations and metadata acquisition.
   2. Standard subsetting by columns match character vectors to the
 colnames, so any ExperimentList element with more than zero columns
 must have non-NULL colnames.
+  3. Rectangular objects that allow multiple data types and nested lists within
+their columns are discouraged and may interfere with data manipulation
+operations; therefore, matrix-based assays are preferred.
 
 Any data class that provides the following methods can be used as an element of
-`ExperimentList`. `RangedSummarizedExperiment` provides the template behavior for
-`ExperimentList` elements, as follows. These are "template" behavior, but not
-explicit requirements:
+`ExperimentList`. `RangedSummarizedExperiment` provides the template behavior
+for `ExperimentList` elements, as follows. These are "template" behavior, but
+not explicit requirements:
 
 - `dimnames()`, by returning a list of character vectors for sample and feature
 identifiers (genes, proteins, etc.)
-- `[i, j]`, by returning the restriction of the instance to rows i and columns j
+- `[i, j]`, by returning the restriction of the instance to rows i and columns
+j
 - `dim()`, by returning integer vector of length two for the number of rows and
 columns
 
